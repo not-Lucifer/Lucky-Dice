@@ -39,7 +39,6 @@ This game is built with **Claude Code using Claude Fable 5.2**, on **Unity 6.6**
 | Asset | Author | Source | Licence |
 |---|---|---|---|
 | Casino Audio, Interface Sounds, Impact Sounds | Kenney Vleugels | kenney.nl | CC0 |
-| "Dice Rolling on Table" | Flem0527 | freesound.org/s/629982 | CC0 |
 | "Game Bonus 02" (jackpot sound) | Universfield | pixabay.com | Pixabay Content License |
 | "Las Vegas Casino Music" (background music) | MFCC | pixabay.com | Pixabay Content License |
 | Liberation Sans font | Red Hat | Unity TextMeshPro Essential Resources | SIL Open Font License |

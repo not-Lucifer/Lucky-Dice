@@ -7,8 +7,9 @@ public class SoundManager : MonoBehaviour
 
     [SerializeField] private AudioClipRefSO audioClipRefSO;
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private float volume = 1f;
+    [SerializeField] private float volume = 0.5f;
     [SerializeField] private float shootVolumeMultiplier = 0.35f; //shots are fired many times a second, so they are quieter
+    [SerializeField] private float enemyKilledVolumeMultiplier = 0.4f; //kills also come in bursts
 
     private void Awake()
     {
@@ -58,7 +59,7 @@ public class SoundManager : MonoBehaviour
 
     private void Enemy_OnAnyEnemyKilled(object sender, Enemy.OnAnyEnemyKilledEventArgs e)
     {
-        PlaySound(audioClipRefSO.enemyKilled);
+        PlaySound(audioClipRefSO.enemyKilled, enemyKilledVolumeMultiplier);
     }
 
     private void ShopManager_OnShopItemBought(object sender, EventArgs e)

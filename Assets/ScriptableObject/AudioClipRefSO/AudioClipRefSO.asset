@@ -20,7 +20,6 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a3f7e827bc1c158429c40bfcd045629c, type: 3}
   - {fileID: 8300000, guid: e3376bc78f420e3409aaa8c0e0184553, type: 3}
   - {fileID: 8300000, guid: c97cfcd6515e7294a9bba3c9b5c1a6b9, type: 3}
-  - {fileID: 8300000, guid: 8ca1b729986edbf4c962683953586bce, type: 3}
   luckyNumberRoll:
   - {fileID: 8300000, guid: 3ac0bf44f31778b448508373a4c89f53, type: 3}
   - {fileID: 8300000, guid: 9ef76fa462846ad42a0f9655e1c5c4cb, type: 3}
@@ -28,15 +27,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: cba0195dcfc4dd549a20f21830bd855a, type: 3}
   jackpot:
   - {fileID: 8300000, guid: 8f47b7f782934b748bc56177fd6a0275, type: 3}
-  shoot:
-  - {fileID: 8300000, guid: 4b084d9d1e7808a45b2e9bcce4f89832, type: 3}
-  - {fileID: 8300000, guid: 821d0209359d8b541a815d30473f5671, type: 3}
+  shoot: []
   enemyKilled:
-  - {fileID: 8300000, guid: 8de608e542e37ee47aea57730377eea5, type: 3}
-  - {fileID: 8300000, guid: d8fd904d86ea4aa42aaf6ed887b394c5, type: 3}
-  - {fileID: 8300000, guid: 42f5b971d900a1741adc2cfe961383c6, type: 3}
-  - {fileID: 8300000, guid: 7d5e36dea7f462045a0052f05d593cd1, type: 3}
-  - {fileID: 8300000, guid: d294250ebf3281e439ca00c1ffbe9cc8, type: 3}
+  - {fileID: 8300000, guid: 5260fb42814856345b6f4e70e1e010f9, type: 3}
+  - {fileID: 8300000, guid: 5f47ae01644744a468749bf94f71aec9, type: 3}
+  - {fileID: 8300000, guid: 3e369f4f254c6ff4fb9a17011f4bde21, type: 3}
+  - {fileID: 8300000, guid: b4e39603e8aa01148a7ab455bcc33f83, type: 3}
+  - {fileID: 8300000, guid: 5612379780dc8064e89c13866b46969d, type: 3}
   shopItemBought:
   - {fileID: 8300000, guid: 15e22d65c9f781546b378f9844e6958f, type: 3}
   - {fileID: 8300000, guid: 3a02b8035f707384d8d64e7fe87630a9, type: 3}

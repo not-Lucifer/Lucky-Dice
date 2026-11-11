@@ -70,6 +70,8 @@ Claude: read this first each session and update it at the end. Keep it short.
 * **M6 sound** (`M6: sound effects and music`): 26 effect clips and 1 music track copied from Aman's downloads into `Assets/_Assets/Sounds/` and assigned on the `AudioClipRefSO` asset. `MusicManager` object (looping AudioSource, volume 0.2) in `MainMenuScene` and `GameScene`. Credits table in the README. Checked: music playing, effects source playing after a roll and after a kill, Console clean. Nobody has listened to the mix yet.
   * **Left out on purpose:** freesound 541655 "jackpot alarm" (Timbre) and 118240 "slot maching major 9" (pierrecartoons1979) are **Attribution NonCommercial**. Not used, because the jam has prizes and the game is a portfolio piece.
 
+* **M6 sound rework** (`M6: quieter sound effects, no shot sound`): Aman found every effect annoying and only liked the music. Shot sound removed (empty array), kill sound swapped from glass to `impactSoft_medium` at 0.4, the long freesound dice recording dropped from the roll sounds, all effects at volume 0.5. Aman set the music to 0.15 himself. Not heard by Claude, so this is a guess at the cause.
+
 ## Next step
 
 * Aman listens to the sound mix (volumes are on `SoundManager` and `MusicManager`).
