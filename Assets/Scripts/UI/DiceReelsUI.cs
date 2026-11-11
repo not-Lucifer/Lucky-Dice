@@ -13,6 +13,10 @@ public class DiceReelsUI : MonoBehaviour
     [SerializeField] private Color luckyNumberColor = Color.yellow;
     [SerializeField] private float normalDamageFontSize = 44f;
     [SerializeField] private float luckyNumberDamageFontSize = 68f;
+    [SerializeField] private float reelPunchScale = 1.6f;
+    [SerializeField] private float reelPunchTimerMAX = 0.25f;
+
+    private float reelPunchTimer;
 
     private void Start()
     {
@@ -27,6 +31,19 @@ public class DiceReelsUI : MonoBehaviour
         damageText.text = "";
     }
 
+    private void Update()
+    {
+        //the newest number pops in big and shrinks back to normal size, like a slot reel stopping
+        if (reelPunchTimer > 0f)
+        {
+            reelPunchTimer -= Time.unscaledDeltaTime; //unscaled, because the third roll of a jackpot freezes the game
+
+            float punchNormalized = Mathf.Clamp01(reelPunchTimer / reelPunchTimerMAX);
+            float scale = Mathf.Lerp(1f, reelPunchScale, punchNormalized);
+            reelTextArray[reelTextArray.Length - 1].transform.localScale = new Vector3(scale, scale, 1f);
+        }
+    }
+
     private void DiceManager_OnDiceRolled(object sender, DiceManager.OnDiceRolledEventArgs e)
     {
         //move the older rolls one reel to the left, the newest roll goes on the last reel
@@ -38,6 +55,7 @@ public class DiceReelsUI : MonoBehaviour
 
         TextMeshProUGUI newestReelText = reelTextArray[reelTextArray.Length - 1];
         newestReelText.text = e.diceNumber.ToString();
+        reelPunchTimer = reelPunchTimerMAX;
 
         //rolling the Lucky Number is the theme of the jam, so it gets its own colour and a bigger damage number
         if (e.isLuckyNumber)

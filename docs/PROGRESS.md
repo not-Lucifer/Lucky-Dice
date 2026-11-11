@@ -4,7 +4,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 ## Status
 
-* Current milestone: **M5 done.** Next is M6 (polish, sound, README, WebGL build, itch.io page).
+* Current milestone: **M6 in progress.** Visuals, character, sound plumbing and README are done. Left: sound clips, WebGL build, itch.io page.
 * Unity version: `6000.6.3f1` (Unity 6.6). 2D URP 17.6.0, Input System 1.20.0, uGUI 2.6.0 (TMP included). Web Build Support installed.
 * Jam deadline: **plan against Nov 12** (Aman's choice). The jam page says submissions close Sat Nov 14, 12:00 UTC (17:30 IST), no late submissions.
 * Jam rules (from the jam page): generative AI allowed if disclosed on the submission page; credit list for all assets; WebGL build required for prizes; team of 1–5; theme counts double in judging.
@@ -60,10 +60,18 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 * **M5 follow-up** (`M5: faster rolls, loaded dice, jackpot price 300`): two more `ItemType` values and assets, `DiceManager.UpgradeRollCooldown()` / `IsRollCooldownFastest()` / `AddLoadedDiceLevel()`, shop grid now 4 columns. Checked: cooldown 2.0 → 1.82 → 1.656 … floor 0.6 after 13 purchases and then not buyable; Lucky Number rate 16.7 / 26.5 / 34.2 / 40.5% at Loaded Dice level 0–3 matches the equation; jackpot costs $300 then $330.
 
+* **M6 part 1** (`M6: pachinko visuals, player character, sound manager, README`):
+  * Arena: magenta frame, 88 pachinko pins, 60 chasing lamps (`ArenaLightsVisual`, faster during a jackpot). Enemies and shots look like pachinko balls (rim + shine). Gold frame behind the reels, newest reel pops in (`DiceReelsUI`), pulsing jackpot and menu titles (`PulseVisual`).
+  * Player: an **original** chibi character built from Circle / Square sprites (Aman's reference image was manga artwork and cannot be used). `PlayerVisual` mirrors the body toward the aim, turns the baton arm, and swings the legs with a small hop while `Player.IsWalking()`.
+  * `SoundManager` + `AudioClipRefSO` asset wired to dice roll, lucky roll, jackpot, shoot, enemy killed, shop purchase and game over. **No clips assigned yet**, so the game is silent.
+  * `README.md` with controls, mechanics and the AI-assisted line.
+  * Checked in Play mode: character faces and aims correctly, lamps animate, a roll with no clips assigned raises no errors, Console clean. The `craft-game-floors` skill was not loaded, to keep usage down.
+
 ## Next step
 
-* Aman playtests the shop prices and money income.
-* M6: sound (needs a free-licence pack Aman picks), pachinko-style visuals, README with the AI-assisted line, WebGL build, itch.io page with the AI disclosure and asset credits.
+* Aman picks sound clips (suggested sources are in the chat: Kenney, freesound CC0, jsfxr) and drags them into `Assets/ScriptableObject/AudioClipRefSO/AudioClipRefSO`. Add every pack to the README credits.
+* WebGL build. Needs Aman's OK for two ProjectSettings changes: web canvas 1280 x 720 (the 16:9 arena is cut off at the default 960 x 600) and `companyName`.
+* itch.io page: AI disclosure (required by the jam), asset credit list, controls.
 
 ## Open questions for Aman
 

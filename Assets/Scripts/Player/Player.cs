@@ -36,6 +36,7 @@ public class Player : MonoBehaviour
 
     private Vector2 aimDirection = Vector2.up;
     private float attackCooldownTimer;
+    private bool isWalking;
     private int health;
     private int armor;
 
@@ -70,6 +71,7 @@ public class Player : MonoBehaviour
         if (!LuckyDiceGameManager.Instance.IsGamePlaying())
         {
             playerRigidbody2D.linearVelocity = Vector2.zero; //otherwise the body keeps sliding with its last velocity
+            isWalking = false;
             return;
         }
 
@@ -77,6 +79,8 @@ public class Player : MonoBehaviour
 
         //velocity is already "units per second", so no Time.deltaTime. The physics engine stops the body at walls
         playerRigidbody2D.linearVelocity = inputVector * moveSpeed;
+
+        isWalking = inputVector != Vector2.zero;
     }
 
     private void HandleAim()
@@ -238,6 +242,11 @@ public class Player : MonoBehaviour
             healthNormalized = (float)health / healthMAX,
             armorNormalized = (float)armor / armorMAX
         });
+    }
+
+    public bool IsWalking()
+    {
+        return isWalking;
     }
 
     public Vector2 GetAimDirectionNormalized()
