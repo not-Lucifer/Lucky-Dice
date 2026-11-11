@@ -8,13 +8,14 @@ Hakari's Domain (the pachinko machine in JJK) and the dice magic from Black Clov
 
 ## Core mechanic: the dice attack
 
-* Every attack **rolls a die**. The number rolled sets the attack's strength.
+* **Decided (after the M1 playtest): rolling and shooting are separate buttons.** **R rolls the die.** The number stays on the die as the damage multiplier until the next roll. **Left Click / Space shoots** using that number. Nothing fires until the first roll.
 * Damage formula (from the notes):
 
   `damage = (baseDamage + 2 × baseDamageUpgrades) × diceNumber`
 
   Example: base 10 and a roll of 6 → `10 × 6 = 60`.
-* The dice roll has a **cooldown**.
+* The dice roll has a **cooldown** (2 s to start), shown on the HUD as a countdown and a bar. Shots have their own short cooldown (0.25 s).
+* Re-rolling is the gamble: keep a decent number, or roll again to chase a 6, the Lucky Number or a jackpot.
 
 ## Jackpot
 
@@ -32,6 +33,7 @@ If the **same number comes up 3 times in a row**, a jackpot stage triggers and t
 
 The theme hook. Each run picks a random **Lucky Number** (1 to 6), shown on the HUD next to the dice reels.
 
+* **Decided: the Lucky Number doubles damage.** While the number on the die is the Lucky Number, shots deal `× 2` (Inspector field on `DiceManager`). Example: Lucky Number 3 → `10 × 3 × 2 = 60`.
 * The die is **weighted**: every face has weight 1, and the Lucky Number has `1 + loadedDiceLevel × 0.8`.
 * The shop's **Loaded Dice** upgrade raises that level, so the Lucky Number comes up more often. That also makes three-in-a-row jackpots more likely.
 * Rolling the Lucky Number gets a distinct highlight (colour, sound, bigger number popup) so the theme is obvious to a judge watching.
@@ -66,7 +68,7 @@ The theme hook. Each run picks a random **Lucky Number** (1 to 6), shown on the 
 ## Starting values (from a first-pass prototype, untested, tune in play)
 
 Put these in the Inspector or in SOs, not in code:
-player HP 100 and armor 50; d6; base damage 10; shop damage upgrade +2; roll cooldown 0.55 s (−9% per cooldown upgrade, minimum 0.12 s);
+player HP 100 and armor 50; d6; base damage 10; shop damage upgrade +2; roll cooldown 2 s (−9% per cooldown upgrade, minimum to be tuned); shot cooldown 0.25 s;
 critical ×3 for 8 s; debuff 6 s at 35% enemy speed; three enemy types (grunt, runner, brute) with health and speed growing as the run progresses.
 
 ## Suggested architecture (Kitchen Chaos pattern)
@@ -74,7 +76,7 @@ critical ×3 for 8 s; debuff 6 s at 35% enemy speed; three enemy types (grunt, r
 | Script | Role | Key events / methods |
 |---|---|---|
 | `LuckyDiceGameManager` | Game state machine: `WaitingToStart → CountdownToStart → GamePlaying → Jackpot → GameOver` (shop pause too) | `OnStateChanged`, `OnGamePaused`, `IsGamePlaying()`, `GetGamePlayingTimerNormalized()` |
-| `GameInput` | Wraps `PlayerInputAction` | `OnAttackAction`, `OnShopAction`, `OnPauseAction`, `GetMovementVectorNormalized()` |
+| `GameInput` | Wraps `PlayerInputAction` | `OnAttackAction`, `OnRollAction`, `OnShopAction`, `OnPauseAction`, `GetMovementVectorNormalized()` |
 | `Player` | Movement, aim, health and armor | `OnHealthChanged`, `OnDied` (health bar uses `IHasProgress`) |
 | `DiceManager` | Weighted roll, Lucky Number, last rolls, jackpot detection, cooldown | `OnDiceRolled`, `OnJackpotTriggered`, `GetLuckyNumber()` |
 | `JackpotManager` | Pauses the game, applies the chosen reward | `OnRewardChosen`, `IsCriticalActive()` |

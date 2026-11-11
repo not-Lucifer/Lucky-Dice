@@ -8,7 +8,6 @@ public class Player : MonoBehaviour
     public event EventHandler<OnAttackFiredEventArgs> OnAttackFired;
     public class OnAttackFiredEventArgs : EventArgs
     {
-        public int diceNumber;
         public int damage;
     }
 
@@ -16,12 +15,14 @@ public class Player : MonoBehaviour
     [SerializeField] private int baseDamage = 10;
     [SerializeField] private int damagePerUpgrade = 2;
     [SerializeField] private int baseDamageUpgrades; //bought in the shop in M5, change it here to test the formula
+    [SerializeField] private float attackCooldownTimerMAX = 0.25f;
     [SerializeField] private float shootPointOffset = 0.7f;
     [SerializeField] private Rigidbody2D playerRigidbody2D;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private DiceProjectile diceProjectilePrefab;
 
     private Vector2 aimDirection = Vector2.up;
+    private float attackCooldownTimer;
 
     private void Awake()
     {
@@ -40,6 +41,11 @@ public class Player : MonoBehaviour
     private void Update()
     {
         HandleAim();
+
+        if (attackCooldownTimer > 0f)
+        {
+            attackCooldownTimer -= Time.deltaTime;
+        }
     }
 
     private void FixedUpdate()
@@ -50,10 +56,12 @@ public class Player : MonoBehaviour
 
     private void GameInput_OnAttackAction(object sender, EventArgs e)
     {
-        if (!DiceManager.Instance.IsRollReady()) return;
+        if (!DiceManager.Instance.HasDiceNumber()) return; //nothing to multiply the damage with until the first roll
+        if (attackCooldownTimer > 0f) return;
 
-        int diceNumber = DiceManager.Instance.RollDice();
-        int damage = (baseDamage + damagePerUpgrade * baseDamageUpgrades) * diceNumber;
+        attackCooldownTimer = attackCooldownTimerMAX;
+
+        int damage = (baseDamage + damagePerUpgrade * baseDamageUpgrades) * DiceManager.Instance.GetDamageMultiplier();
 
         Vector3 shootPosition = transform.position + (Vector3)(aimDirection * shootPointOffset);
         DiceProjectile diceProjectile = Instantiate(diceProjectilePrefab, shootPosition, Quaternion.identity);
@@ -61,7 +69,6 @@ public class Player : MonoBehaviour
 
         OnAttackFired?.Invoke(this, new OnAttackFiredEventArgs
         {
-            diceNumber = diceNumber,
             damage = damage
         });
     }

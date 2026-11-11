@@ -16,11 +16,13 @@ public class DiceManager : MonoBehaviour
     private const int DICE_SIDES = 6;
     private const int JACKPOT_STREAK = 3;
 
-    [SerializeField] private float rollCooldownTimerMAX = 0.55f;
+    [SerializeField] private float rollCooldownTimerMAX = 2f;
+    [SerializeField] private int luckyNumberDamageMultiplier = 2;
     [SerializeField] private float luckyNumberWeightPerLevel = 0.8f;
     [SerializeField] private int loadedDiceLevel; //the Loaded Dice shop upgrade raises this in M5, change it here to test
 
     private int luckyNumber;
+    private int diceNumber; //the number currently on the die, 0 until the first roll
     private int lastDiceNumber;
     private int sameNumberStreak;
     private float rollCooldownTimer;
@@ -37,6 +39,11 @@ public class DiceManager : MonoBehaviour
         luckyNumber = UnityEngine.Random.Range(1, DICE_SIDES + 1); //UnityEngine.Random because "using System" also has a Random. The int max is exclusive, so +1
     }
 
+    private void Start()
+    {
+        GameInput.Instance.OnRollAction += GameInput_OnRollAction;
+    }
+
     private void Update()
     {
         if (rollCooldownTimer > 0f)
@@ -45,16 +52,18 @@ public class DiceManager : MonoBehaviour
         }
     }
 
-    public bool IsRollReady()
+    private void GameInput_OnRollAction(object sender, EventArgs e)
     {
-        return rollCooldownTimer <= 0f;
+        if (!IsRollReady()) return;
+
+        RollDice();
     }
 
-    public int RollDice()
+    private void RollDice()
     {
         rollCooldownTimer = rollCooldownTimerMAX;
 
-        int diceNumber = GetWeightedDiceNumber();
+        diceNumber = GetWeightedDiceNumber();
 
         if (diceNumber == lastDiceNumber)
         {
@@ -79,8 +88,6 @@ public class DiceManager : MonoBehaviour
             sameNumberStreak = 0;
             OnJackpotTriggered?.Invoke(this, EventArgs.Empty);
         }
-
-        return diceNumber;
     }
 
     private int GetWeightedDiceNumber()
@@ -92,17 +99,17 @@ public class DiceManager : MonoBehaviour
         //pick a point on a line that is totalWeight long, then walk the faces until we pass it
         float randomWeight = UnityEngine.Random.Range(0f, totalWeight);
 
-        for (int diceNumber = 1; diceNumber <= DICE_SIDES; diceNumber++)
+        for (int number = 1; number <= DICE_SIDES; number++)
         {
             float weight = 1f;
-            if (diceNumber == luckyNumber)
+            if (number == luckyNumber)
             {
                 weight = luckyNumberWeight;
             }
 
             if (randomWeight < weight)
             {
-                return diceNumber;
+                return number;
             }
             randomWeight -= weight;
         }
@@ -110,8 +117,39 @@ public class DiceManager : MonoBehaviour
         return DICE_SIDES; //only reached when randomWeight is exactly totalWeight (the float max is inclusive)
     }
 
+    public bool IsRollReady()
+    {
+        return rollCooldownTimer <= 0f;
+    }
+
+    public bool HasDiceNumber()
+    {
+        return diceNumber != 0;
+    }
+
+    public int GetDamageMultiplier()
+    {
+        //the number on the die multiplies the damage, and the Lucky Number multiplies it once more
+        if (diceNumber == luckyNumber)
+        {
+            return diceNumber * luckyNumberDamageMultiplier;
+        }
+        return diceNumber;
+    }
+
     public int GetLuckyNumber()
     {
         return luckyNumber;
+    }
+
+    public float GetRollCooldownTimer()
+    {
+        return Mathf.Max(rollCooldownTimer, 0f); //the timer can end a tiny bit below zero, the UI should never show that
+    }
+
+    public float GetRollCooldownTimerNormalized()
+    {
+        //1 right after a roll, 0 when the die is ready again
+        return Mathf.Clamp01(rollCooldownTimer / rollCooldownTimerMAX);
     }
 }

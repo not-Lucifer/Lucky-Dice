@@ -7,6 +7,7 @@ public class GameInput : MonoBehaviour
     public static GameInput Instance { get; private set; }
 
     public event EventHandler OnAttackAction;
+    public event EventHandler OnRollAction;
     public event EventHandler OnShopAction;
     public event EventHandler OnPauseAction;
 
@@ -24,6 +25,7 @@ public class GameInput : MonoBehaviour
         playerInputAction.Player.Enable(); //an action map does nothing until it is enabled
 
         playerInputAction.Player.Attack.performed += Attack_performed;
+        playerInputAction.Player.Roll.performed += Roll_performed;
         playerInputAction.Player.Shop.performed += Shop_performed;
         playerInputAction.Player.Pause.performed += Pause_performed;
     }
@@ -32,6 +34,7 @@ public class GameInput : MonoBehaviour
     {
         //unsubscribe and dispose, otherwise the old input object keeps firing after the scene reloads
         playerInputAction.Player.Attack.performed -= Attack_performed;
+        playerInputAction.Player.Roll.performed -= Roll_performed;
         playerInputAction.Player.Shop.performed -= Shop_performed;
         playerInputAction.Player.Pause.performed -= Pause_performed;
 
@@ -41,6 +44,11 @@ public class GameInput : MonoBehaviour
     private void Attack_performed(InputAction.CallbackContext obj)
     {
         OnAttackAction?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void Roll_performed(InputAction.CallbackContext obj)
+    {
+        OnRollAction?.Invoke(this, EventArgs.Empty);
     }
 
     private void Shop_performed(InputAction.CallbackContext obj)

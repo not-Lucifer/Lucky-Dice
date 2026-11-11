@@ -18,7 +18,9 @@ Claude: read this first each session and update it at the end. Keep it short.
 * **Shop access:** a key (E) pauses the game and opens the shop.
 * **Art direction:** placeholder shapes (Circle, Square) until M6.
 * **Scene wiring:** Claude creates and wires scene objects and prefabs through the live Editor (`unity` CLI), then lists what was wired. No hand-edited YAML.
-* Attack is one roll per click (Left Mouse or Space), limited by the roll cooldown.
+* **Solo project** (Aman only).
+* **Roll and attack are separate** (after the M1 playtest): R rolls the die with a 2 s cooldown shown as a countdown and bar. Left Mouse / Space shoots using the number on the die (0.25 s shot cooldown). No shots before the first roll.
+* **Lucky Number doubles damage** while it is the number on the die (`luckyNumberDamageMultiplier` on `DiceManager`).
 * Fixed camera (orthographic size 6) over a walled 20 × 11 arena. No Cinemachine.
 * Player moves with a Rigidbody2D (`linearVelocity` in `FixedUpdate`) so walls and, later, enemies collide with it.
 
@@ -28,17 +30,16 @@ Claude: read this first each session and update it at the end. Keep it short.
 * **M1** (`M1: player moves, aims and rolls the dice`): `DiceManager` (Lucky Number, weighted roll, cooldown, 3-in-a-row jackpot event), `Player`, `PlayerVisual`, `DiceProjectile`, `DiceReelsUI`. TMP Essentials imported. Circle and Square sprites copied to `Assets/_Assets/Sprites/`.
   * Checked in Play mode: damage is `(10 + 2n) × roll` for n = 0, 1, 3; cooldown blocks a second roll; die is uniform at Loaded Dice level 0 and the Lucky Number comes up 50% at level 5; Console has 0 errors and 0 warnings.
 
+* **M1 playtest changes** (`M1: separate roll button, roll countdown, lucky number bonus`): `Roll` input action (R), `GameInput.OnRollAction`, `DiceManager` now owns the roll input and the current number, `Player` shot cooldown, new `RollCooldownUI`. Checked in Play mode: roll and shot cooldowns block, damage is `10 × roll` and `10 × lucky × 2`, Console clean.
+
 ## Next step
 
-* Aman playtests M1 (movement feel, roll cooldown, HUD readability).
+* Aman confirms the new roll feel (2 s roll cooldown, 0.25 s shot cooldown are Inspector fields).
 * M2: `LuckyDiceGameManager` state machine, `Enemy` / `EnemySO` / `EnemySpawner`, projectile hits, player health and armor, game over and restart.
 
 ## Open questions for Aman
 
-* **Web Build Support is not installed** for 6000.6.3f1 (1.04 GB via Unity Hub). Needed for the jam's WebGL build.
-* `Assets/Welcome/` (template tutorial) and `START_HERE.md` are still there. Claude's delete was blocked by a permission check, so delete them by hand or approve it.
-* Notion lists Mohit Kadyan as a team member, `CLAUDE.md` says solo. Which goes on the itch.io page?
-* Should holding the attack button auto-roll, instead of one click per roll?
+* Should holding the attack button keep shooting, instead of one click per shot?
 * WebGL default canvas is 960 × 600 (16:10), which cuts off the side walls of the 16:9 arena. Change to 1280 × 720 in M6? (Needs a ProjectSettings change.)
 * `companyName` is still `DefaultCompany`.
 
