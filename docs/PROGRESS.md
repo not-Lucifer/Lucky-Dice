@@ -67,11 +67,14 @@ Claude: read this first each session and update it at the end. Keep it short.
   * `README.md` with controls, mechanics and the AI-assisted line.
   * Checked in Play mode: character faces and aims correctly, lamps animate, a roll with no clips assigned raises no errors, Console clean. The `craft-game-floors` skill was not loaded, to keep usage down.
 
+* **M6 sound** (`M6: sound effects and music`): 26 effect clips and 1 music track copied from Aman's downloads into `Assets/_Assets/Sounds/` and assigned on the `AudioClipRefSO` asset. `MusicManager` object (looping AudioSource, volume 0.2) in `MainMenuScene` and `GameScene`. Credits table in the README. Checked: music playing, effects source playing after a roll and after a kill, Console clean. Nobody has listened to the mix yet.
+  * **Left out on purpose:** freesound 541655 "jackpot alarm" (Timbre) and 118240 "slot maching major 9" (pierrecartoons1979) are **Attribution NonCommercial**. Not used, because the jam has prizes and the game is a portfolio piece.
+
 ## Next step
 
-* Aman picks sound clips (suggested sources are in the chat: Kenney, freesound CC0, jsfxr) and drags them into `Assets/ScriptableObject/AudioClipRefSO/AudioClipRefSO`. Add every pack to the README credits.
+* Aman listens to the sound mix (volumes are on `SoundManager` and `MusicManager`).
 * WebGL build. Needs Aman's OK for two ProjectSettings changes: web canvas 1280 x 720 (the 16:9 arena is cut off at the default 960 x 600) and `companyName`.
-* itch.io page: AI disclosure (required by the jam), asset credit list, controls.
+* itch.io page: AI disclosure (required by the jam), the credit list from the README, controls.
 
 ## Open questions for Aman
 

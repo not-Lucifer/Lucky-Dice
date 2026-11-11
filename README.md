@@ -32,7 +32,17 @@ This game is built with **Claude Code using Claude Fable 5.2**, on **Unity 6.6**
 - Engine: Unity 6.6 (`6000.6.3f1`), 2D URP, New Input System, uGUI + TextMeshPro.
 - Art: built in the Editor from Unity's built-in Circle and Square sprites. No third-party art.
 - Font: Liberation Sans, from Unity's TextMeshPro Essential Resources.
-- Sound: none yet. Any sound added later will be listed here with its licence.
+- Sound and music: see the credits below.
+
+## Credits
+
+| Asset | Author | Source | Licence |
+|---|---|---|---|
+| Casino Audio, Interface Sounds, Impact Sounds | Kenney Vleugels | kenney.nl | CC0 |
+| "Dice Rolling on Table" | Flem0527 | freesound.org/s/629982 | CC0 |
+| "Game Bonus 02" (jackpot sound) | Universfield | pixabay.com | Pixabay Content License |
+| "Las Vegas Casino Music" (background music) | MFCC | pixabay.com | Pixabay Content License |
+| Liberation Sans font | Red Hat | Unity TextMeshPro Essential Resources | SIL Open Font License |
 
 ## Project layout
 

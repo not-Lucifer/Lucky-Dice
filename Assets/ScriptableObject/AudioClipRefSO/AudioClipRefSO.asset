@@ -12,10 +12,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef3358370e1c1eb42af7e79b0e11c599, type: 3}
   m_Name: AudioClipRefSO
   m_EditorClassIdentifier: Assembly-CSharp::AudioClipRefSO
-  diceRoll: []
-  luckyNumberRoll: []
-  jackpot: []
-  shoot: []
-  enemyKilled: []
-  shopItemBought: []
-  gameOver: []
+  diceRoll:
+  - {fileID: 8300000, guid: abbdfd32ed63fff46837b4b5cd0300ce, type: 3}
+  - {fileID: 8300000, guid: 4def25214b87e0e43a283043e94d5e40, type: 3}
+  - {fileID: 8300000, guid: cf7473a5da694ae4e964cd45b7dd0f36, type: 3}
+  - {fileID: 8300000, guid: 42ad77d0e066b744b852a636d40e6f39, type: 3}
+  - {fileID: 8300000, guid: a3f7e827bc1c158429c40bfcd045629c, type: 3}
+  - {fileID: 8300000, guid: e3376bc78f420e3409aaa8c0e0184553, type: 3}
+  - {fileID: 8300000, guid: c97cfcd6515e7294a9bba3c9b5c1a6b9, type: 3}
+  - {fileID: 8300000, guid: 8ca1b729986edbf4c962683953586bce, type: 3}
+  luckyNumberRoll:
+  - {fileID: 8300000, guid: 3ac0bf44f31778b448508373a4c89f53, type: 3}
+  - {fileID: 8300000, guid: 9ef76fa462846ad42a0f9655e1c5c4cb, type: 3}
+  - {fileID: 8300000, guid: 17e420c90d716b045bb9ea4681722d11, type: 3}
+  - {fileID: 8300000, guid: cba0195dcfc4dd549a20f21830bd855a, type: 3}
+  jackpot:
+  - {fileID: 8300000, guid: 8f47b7f782934b748bc56177fd6a0275, type: 3}
+  shoot:
+  - {fileID: 8300000, guid: 4b084d9d1e7808a45b2e9bcce4f89832, type: 3}
+  - {fileID: 8300000, guid: 821d0209359d8b541a815d30473f5671, type: 3}
+  enemyKilled:
+  - {fileID: 8300000, guid: 8de608e542e37ee47aea57730377eea5, type: 3}
+  - {fileID: 8300000, guid: d8fd904d86ea4aa42aaf6ed887b394c5, type: 3}
+  - {fileID: 8300000, guid: 42f5b971d900a1741adc2cfe961383c6, type: 3}
+  - {fileID: 8300000, guid: 7d5e36dea7f462045a0052f05d593cd1, type: 3}
+  - {fileID: 8300000, guid: d294250ebf3281e439ca00c1ffbe9cc8, type: 3}
+  shopItemBought:
+  - {fileID: 8300000, guid: 15e22d65c9f781546b378f9844e6958f, type: 3}
+  - {fileID: 8300000, guid: 3a02b8035f707384d8d64e7fe87630a9, type: 3}
+  - {fileID: 8300000, guid: c8268bf1b570b2a46bfb83b9a083c2bc, type: 3}
+  - {fileID: 8300000, guid: 910a5ff82aa0e2643a0b6b5202f80675, type: 3}
+  - {fileID: 8300000, guid: d285c285373e60641ae16938ad57a9a6, type: 3}
+  - {fileID: 8300000, guid: 337bff13de5e7fa409af7a5c6c90cc47, type: 3}
+  gameOver:
+  - {fileID: 8300000, guid: 484d07b2f913cc44197373df63255826, type: 3}
