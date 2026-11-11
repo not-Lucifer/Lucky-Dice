@@ -26,8 +26,8 @@ public class Enemy : MonoBehaviour
 
     private void Awake()
     {
-        //difficulty is 0 at the start of the run and 1 at dawn, so enemies that spawn later are stronger
-        float difficulty = LuckyDiceGameManager.Instance.GetGamePlayingTimerNormalized();
+        //difficulty starts at 0 and keeps growing with the time survived, so enemies that spawn later are stronger
+        float difficulty = LuckyDiceGameManager.Instance.GetDifficulty();
 
         health = Mathf.RoundToInt(enemySO.healthMAX * (1f + difficulty * enemySO.healthGrowth));
         moveSpeed = enemySO.moveSpeed * (1f + difficulty * enemySO.moveSpeedGrowth);

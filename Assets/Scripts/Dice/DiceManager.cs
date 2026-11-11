@@ -20,6 +20,8 @@ public class DiceManager : MonoBehaviour
     [SerializeField] private float rollCooldownTimerMAX = 2f;
     [SerializeField] private float luckyNumberTimerMAX = 60f;
     [SerializeField] private float luckyNumberWeightPerLevel = 0.8f;
+    [SerializeField] private float repeatWeightPerJackpotCharge = 0.15f;
+    [SerializeField] private int jackpotChargeMAX = 40;
     [SerializeField] private int loadedDiceLevel; //the Loaded Dice shop upgrade raises this in M5, change it here to test
 
     private int luckyNumber;
@@ -28,6 +30,7 @@ public class DiceManager : MonoBehaviour
     private int sameNumberStreak;
     private float rollCooldownTimer;
     private float luckyNumberTimer;
+    private int jackpotCharge; //kills since the last jackpot, it makes the die more likely to repeat its number
 
     private void Awake()
     {
@@ -45,6 +48,7 @@ public class DiceManager : MonoBehaviour
     private void Start()
     {
         GameInput.Instance.OnRollAction += GameInput_OnRollAction;
+        Enemy.OnAnyEnemyKilled += Enemy_OnAnyEnemyKilled;
     }
 
     private void Update()
@@ -70,6 +74,14 @@ public class DiceManager : MonoBehaviour
         if (!IsRollReady()) return;
 
         RollDice();
+    }
+
+    private void Enemy_OnAnyEnemyKilled(object sender, Enemy.OnAnyEnemyKilledEventArgs e)
+    {
+        if (jackpotCharge < jackpotChargeMAX)
+        {
+            jackpotCharge++;
+        }
     }
 
     private void RollDice()
@@ -99,26 +111,19 @@ public class DiceManager : MonoBehaviour
             //reset so a 4th identical roll does not trigger a second jackpot straight away
             lastDiceNumber = 0;
             sameNumberStreak = 0;
+            jackpotCharge = 0; //the charge is spent, the next jackpot has to be earned with new kills
             OnJackpotTriggered?.Invoke(this, EventArgs.Empty);
         }
     }
 
     private int GetWeightedDiceNumber()
     {
-        //every face has weight 1, only the Lucky Number is heavier, so it comes up more often
-        float luckyNumberWeight = 1f + loadedDiceLevel * luckyNumberWeightPerLevel;
-        float totalWeight = (DICE_SIDES - 1) + luckyNumberWeight;
-
-        //pick a point on a line that is totalWeight long, then walk the faces until we pass it
-        float randomWeight = UnityEngine.Random.Range(0f, totalWeight);
+        //pick a point on a line that is as long as all the weights together, then walk the faces until we pass it
+        float randomWeight = UnityEngine.Random.Range(0f, GetTotalWeight());
 
         for (int number = 1; number <= DICE_SIDES; number++)
         {
-            float weight = 1f;
-            if (number == luckyNumber)
-            {
-                weight = luckyNumberWeight;
-            }
+            float weight = GetDiceNumberWeight(number);
 
             if (randomWeight < weight)
             {
@@ -127,7 +132,34 @@ public class DiceManager : MonoBehaviour
             randomWeight -= weight;
         }
 
-        return DICE_SIDES; //only reached when randomWeight is exactly totalWeight (the float max is inclusive)
+        return DICE_SIDES; //only reached when randomWeight is exactly the total weight (the float max is inclusive)
+    }
+
+    private float GetDiceNumberWeight(int number)
+    {
+        //every face starts with weight 1. A heavier face comes up more often
+        float weight = 1f;
+
+        if (number == luckyNumber)
+        {
+            weight += loadedDiceLevel * luckyNumberWeightPerLevel; //Loaded Dice shop upgrade
+        }
+        if (number == diceNumber)
+        {
+            weight += jackpotCharge * repeatWeightPerJackpotCharge; //jackpot charge: kills make the die repeat its number
+        }
+
+        return weight;
+    }
+
+    private float GetTotalWeight()
+    {
+        float totalWeight = 0f;
+        for (int number = 1; number <= DICE_SIDES; number++)
+        {
+            totalWeight += GetDiceNumberWeight(number);
+        }
+        return totalWeight;
     }
 
     private void ChangeLuckyNumber()
@@ -162,6 +194,29 @@ public class DiceManager : MonoBehaviour
     {
         //checked live and not stored, because the Lucky Number can change while a number is on the die
         return diceNumber == luckyNumber;
+    }
+
+    public float GetRepeatChanceNormalized()
+    {
+        //chance that the next roll shows the same number again = that number's weight / all weights together
+        return GetDiceNumberWeight(diceNumber) / GetTotalWeight();
+    }
+
+    public float GetJackpotChanceNormalized()
+    {
+        if (!HasDiceNumber())
+        {
+            return 0f; //nothing to repeat before the first roll
+        }
+
+        //a jackpot needs 3 identical rolls, so every roll that is still missing has to repeat: chance x chance
+        int rollsNeeded = JACKPOT_STREAK - Mathf.Max(sameNumberStreak, 1);
+        return Mathf.Pow(GetRepeatChanceNormalized(), rollsNeeded);
+    }
+
+    public int GetJackpotCharge()
+    {
+        return jackpotCharge;
     }
 
     public int GetLuckyNumber()

@@ -18,12 +18,11 @@ public class LuckyDiceGameManager : MonoBehaviour
     }
 
     [SerializeField] private float countdownToStartTimer = 3f;
-    [SerializeField] private float gamePlayingTimerMAX = 300f;
+    [SerializeField] private float difficultyTimerMAX = 300f; //seconds of play until the difficulty reaches 1, it keeps growing after that
 
     private State state;
     private float gamePlayingTimer;
     private bool isGamePaused;
-    private bool isRunWon;
 
     private void Awake()
     {
@@ -34,7 +33,6 @@ public class LuckyDiceGameManager : MonoBehaviour
         Instance = this;
 
         state = State.CountdownToStart;
-        gamePlayingTimer = gamePlayingTimerMAX;
 
         Time.timeScale = 1f; //timeScale is global and survives a scene reload, so make sure a new run never starts paused
     }
@@ -60,15 +58,7 @@ public class LuckyDiceGameManager : MonoBehaviour
                 }
                 break;
             case State.GamePlaying:
-                gamePlayingTimer -= Time.deltaTime;
-                if (gamePlayingTimer <= 0f)
-                {
-                    //the timer ran out while the player is still alive: dawn has come and the run is won
-                    gamePlayingTimer = 0f;
-                    isRunWon = true;
-                    state = State.GameOver;
-                    OnStateChanged?.Invoke(this, EventArgs.Empty);
-                }
+                gamePlayingTimer += Time.deltaTime; //counts up, the run is endless and only ends when the player dies
                 break;
             case State.Jackpot:
                 break;
@@ -140,11 +130,6 @@ public class LuckyDiceGameManager : MonoBehaviour
         return state == State.GameOver;
     }
 
-    public bool IsRunWon()
-    {
-        return isRunWon;
-    }
-
     public float GetCountdownToStartTimer()
     {
         return countdownToStartTimer;
@@ -155,9 +140,9 @@ public class LuckyDiceGameManager : MonoBehaviour
         return gamePlayingTimer;
     }
 
-    public float GetGamePlayingTimerNormalized()
+    public float GetDifficulty()
     {
-        //0 at the start of the run, 1 at dawn. Also used as the difficulty of the run
-        return 1f - (gamePlayingTimer / gamePlayingTimerMAX);
+        //0 at the start of the run, 1 after difficultyTimerMAX seconds, 2 after twice that, and so on
+        return gamePlayingTimer / difficultyTimerMAX;
     }
 }

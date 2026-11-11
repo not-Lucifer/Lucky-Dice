@@ -11,7 +11,8 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 ## Decisions made
 
-* Run length is 2–5 minutes (Inspector field, start at 300 s). The original 20 minutes is dropped.
+* **Endless run** (after the M4 playtest): no timer to dawn and no win state, the run ends on death. Difficulty = time survived / `difficultyTimerMAX` (300 s) and keeps growing.
+* **Jackpot charge:** kills since the last jackpot (max 40) add `0.15` weight each to the number on the die. HUD shows `JACKPOT CHANCE x%`. Aman asked for "a mathematical equation" and left the design to Claude, so the exact rule is Claude's choice and open to change.
 * Exactly 3 jackpot rewards: full health, critical / heavy damage hit, debuff enemy.
 * The Lucky Number mechanic stays, with a weighted die and the Loaded Dice shop upgrade.
 * The `reference/` folder stays as a maths reference.
@@ -52,9 +53,11 @@ Claude: read this first each session and update it at the end. Keep it short.
   * `GamePlayingClockUI`, `ScoreUI`, `GamePauseUI`; `GameOverUI` shows won / lost title, score, high score, Restart and Main Menu.
   * Checked in Play mode starting from the menu: Play loads the game; grunt health 50 / 105 / 160 at start / half / dawn; 2 kills = +20 score; pause and resume; timer end shows "DAWN! YOU SURVIVED" and saves the high score; Main Menu returns with the high score shown; Console clean.
 
+* **M4 playtest changes** (`M4: endless run, jackpot charge`): timer counts up (`TIME m:ss`), `IsRunWon` and the dawn screen removed, `GetDifficulty()` replaces the normalized timer, `spawnTimerFastestMAX`. `DiceManager` jackpot charge with `GetRepeatChanceNormalized()` / `GetJackpotChanceNormalized()`, new `JackpotChanceUI`. Checked: at 600 s the game is still playing and a grunt has 270 health; measured repeat rate matches the equation at charge 0 / 10 / 20 / 40; a kill adds 1 charge; a jackpot resets it.
+
 ## Next step
 
-* Aman plays a full 5 minute run and judges the difficulty curve and run length.
+* Aman checks the endless difficulty curve and whether the jackpot chance feels right.
 * M5: shop on B (pauses the game). Currency from kills, damage upgrade (+2), roll cooldown upgrade (-9%), Loaded Dice (Lucky Number weight).
 
 ## Open questions for Aman
@@ -62,8 +65,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 * Enemy balance is a first pass: an idle player dies in roughly 10 s. Enemy stats are in `Assets/ScriptableObject/EnemySO/`, spawn rate on `EnemySpawner`. Scaling over the run comes in M4.
 * WebGL default canvas is 960 × 600 (16:10), which cuts off the side walls of the 16:9 arena. Change to 1280 × 720 in M6? (Needs a ProjectSettings change.)
 * `companyName` is still `DefaultCompany`.
-* The 5 minute run and the difficulty curve are untested by a human. Run length is `Game Playing Timer MAX` on LuckyDiceGameManager.
-* The win title on the game over screen is the same red as the loss title. Recolour in M6.
+* The endless difficulty curve is untested by a human. Speed of the ramp is `Difficulty Timer MAX` on LuckyDiceGameManager.
 * The reward descriptions on the jackpot buttons ("x3 for 8 seconds", "6 seconds") are typed text. If the values on `JackpotManager` are tuned, edit the button texts too.
 
 ## Ideas (not approved, do not build)

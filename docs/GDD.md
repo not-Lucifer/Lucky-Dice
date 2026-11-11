@@ -29,6 +29,19 @@ If the **same number comes up 3 times in a row**, a jackpot stage triggers and t
 
 **Decided: exactly 3 rewards** (full health, critical / heavy damage hit, debuff enemy). Enemy attacks being neglected is part of the debuff, not a fourth reward.
 
+## Jackpot chance (decided: driven by an equation, not only luck)
+
+* **Jackpot charge** = enemies killed since the last jackpot (capped at 40). A jackpot spends it back to 0.
+* The charge adds weight to the number that is already on the die:
+
+  `repeat weight = 1 + jackpotCharge x 0.15`
+
+  `repeat chance = repeat weight / sum of all six face weights`
+
+  With no Loaded Dice upgrade that is `(1 + 0.15c) / (6 + 0.15c)`: 16.7% at 0 kills, 33.3% at 10, 44.4% at 20, 58.3% at 40.
+* A jackpot needs 3 identical rolls, so `jackpot chance = repeat chance ^ (rolls still needed)`. The HUD shows it as `JACKPOT CHANCE x%`.
+* All values are Inspector fields on `DiceManager`.
+
 ## Lucky Number (decided: included)
 
 The theme hook. Each run starts with a random **Lucky Number** (1 to 6), shown on the HUD next to the dice reels.
@@ -44,11 +57,9 @@ The theme hook. Each run starts with a random **Lucky Number** (1 to 6), shown o
 
 ## Game loop
 
-* **Decided:** a run lasts **2–5 minutes until dawn**, with a **high-score system**. Aman's notes originally said 20 minutes, but jam judges play many entries.
-  Make the run length a `[SerializeField]` field on the game manager (start at 300 s and tune down toward 120 s if it drags).
-  Wave scaling and shop costs must be tuned for this short run.
-* The player survives waves of enemies that get harder over time.
-* Dawn arrives when the timer ends, and the run is won. Dying ends the run early.
+* **Decided (after the M4 playtest): the run is endless.** There is no timer to dawn and no win state. The run only ends when the player dies, and the goal is the high score.
+* The HUD clock shows the time survived.
+* Difficulty is `time survived / difficultyTimerMAX` (300 s, Inspector field on the game manager). It starts at 0 and keeps growing, so enemies spawn stronger and faster the longer the run lasts.
 
 ## Game design (still to do in the notes)
 
@@ -59,7 +70,7 @@ The theme hook. Each run starts with a random **Lucky Number** (1 to 6), shown o
 
 ## Decisions made
 
-* Run length is 2–5 minutes, with the length as an Inspector field.
+* The run is endless and ends on death (the earlier 2–5 minute timer to dawn was dropped after the M4 playtest).
 * Exactly 3 jackpot rewards: full health, critical / heavy damage hit, debuff enemy.
 * The Lucky Number mechanic is included.
 
@@ -97,7 +108,7 @@ critical ×3 for 8 s; debuff 6 s at 35% enemy speed; three enemy types (grunt, r
 | **M1** | Player moves and aims. Attack rolls a weighted die and fires a shot. Damage uses the formula. A random Lucky Number is picked and shown | Shots deal `(10 + 2·n) × roll`, the rolled number shows on screen, and rolling the Lucky Number is highlighted |
 | **M2** | Enemies chase the player. Health, armor, death, game-over state | You can die and restart |
 | **M3** | Jackpot: 3 in a row pauses the game, shows 3 reward choices, and each reward works | All 3 rewards are testable |
-| **M4** | Timer to dawn, wave scaling, score and high score (PlayerPrefs), main menu and loader | A full run from menu to game over works |
+| **M4** | Endless run with a survival clock, wave scaling, score and high score (PlayerPrefs), main menu and loader, jackpot charge | A full run from menu to game over works |
 | **M5** | Shop: currency, damage upgrade, cooldown upgrade, Loaded Dice (Lucky Number weight) | Upgrades visibly change gameplay |
 | **M6** | Polish: pachinko-style visuals, sound, jackpot juice, README (with the AI-assisted line), WebGL build, itch.io page | Submitted before the deadline |
 
