@@ -102,11 +102,7 @@ public class Player : MonoBehaviour
         if (!DiceManager.Instance.HasDiceNumber()) return; //nothing to multiply the damage with until the first roll
         if (attackCooldownTimer > 0f) return;
 
-        int damage = GetDiceDamage();
-        if (IsLuckyDamageBonusActive())
-        {
-            damage *= luckyNumberDamageMultiplier;
-        }
+        int damage = GetAttackDamage();
 
         attackCooldownTimer = attackCooldownTimerMAX;
         if (IsLuckyFireRateBonusActive())
@@ -124,6 +120,23 @@ public class Player : MonoBehaviour
             damage = damage,
             isLuckyFireRateBonusActive = IsLuckyFireRateBonusActive()
         });
+    }
+
+    private int GetAttackDamage()
+    {
+        int damage = GetDiceDamage();
+
+        if (IsLuckyDamageBonusActive())
+        {
+            damage *= luckyNumberDamageMultiplier;
+        }
+        if (JackpotManager.Instance.IsCriticalActive())
+        {
+            //the jackpot critical stacks on top of the dice and the Lucky Number
+            damage *= JackpotManager.Instance.GetCriticalDamageMultiplier();
+        }
+
+        return damage;
     }
 
     private int GetDiceDamage()
@@ -162,6 +175,18 @@ public class Player : MonoBehaviour
         {
             OnDied?.Invoke(this, EventArgs.Empty);
         }
+    }
+
+    public void HealFull()
+    {
+        health = healthMAX;
+        armor = armorMAX;
+
+        OnHealthChanged?.Invoke(this, new OnHealthChangedEventArgs
+        {
+            healthNormalized = 1f,
+            armorNormalized = 1f
+        });
     }
 
     public Vector2 GetAimDirectionNormalized()

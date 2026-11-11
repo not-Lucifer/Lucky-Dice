@@ -34,12 +34,20 @@ public class Enemy : MonoBehaviour
 
         //chase: always move straight toward the player. Other enemies are solid, so they push each other apart
         Vector2 moveDirection = (Player.Instance.transform.position - transform.position).normalized;
-        enemyRigidbody2D.linearVelocity = moveDirection * enemySO.moveSpeed;
+
+        float moveSpeed = enemySO.moveSpeed;
+        if (JackpotManager.Instance.IsDebuffActive())
+        {
+            moveSpeed *= JackpotManager.Instance.GetDebuffMoveSpeedMultiplier();
+        }
+
+        enemyRigidbody2D.linearVelocity = moveDirection * moveSpeed;
     }
 
     private void OnCollisionStay2D(Collision2D collision)
     {
         //called by Unity every physics step while this enemy keeps touching another collider
+        if (JackpotManager.Instance.IsDebuffActive()) return; //debuffed enemies cannot attack
         if (attackTimer > 0f) return;
 
         if (collision.gameObject.TryGetComponent(out Player player))

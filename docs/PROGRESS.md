@@ -4,7 +4,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 ## Status
 
-* Current milestone: **M2 done, waiting for Aman's playtest.** Next is M3 (jackpot).
+* Current milestone: **M3 done, waiting for Aman's playtest.** Next is M4 (timer to dawn, wave scaling, score, menu).
 * Unity version: `6000.6.3f1` (Unity 6.6). 2D URP 17.6.0, Input System 1.20.0, uGUI 2.6.0 (TMP included). Web Build Support installed.
 * Jam deadline: **plan against Nov 12** (Aman's choice). The jam page says submissions close Sat Nov 14, 12:00 UTC (17:30 IST), no late submissions.
 * Jam rules (from the jam page): generative AI allowed if disclosed on the submission page; credit list for all assets; WebGL build required for prizes; team of 1–5; theme counts double in judging.
@@ -41,16 +41,20 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 * **M2 playtest changes** (`M2: lucky number rapid fire rule, more enemy health`): Lucky Number bonus rule above, HUD shows `RAPID FIRE` under the damage. Enemy health raised: Grunt 30 → 50, Runner 14 → 24, Brute 140 → 220. Checked all 24 roll / lucky / upgrade cases in Play mode.
 
+* **M3** (`M3: jackpot with three rewards`): `LuckyDiceGameManager` gets a `Jackpot` state that sets `Time.timeScale = 0`. `JackpotManager` applies the chosen reward and raises `OnRewardChosen`, which resumes the game. `JackpotUI` (three buttons), `JackpotStatusUI` (time left on critical and debuff). `Player.HealFull()`. Enemies move at 35% speed, cannot attack and turn grey while debuffed.
+  * Checked in Play mode: three identical rolls open the jackpot screen and freeze time; rolling is blocked while it is open; full regeneration 60/0 → 100/50; critical 50 → 150 damage for 8 s; debuff slows enemies to 35% and they deal no damage for 6 s, then attacks resume; Console clean.
+
 ## Next step
 
-* Aman playtests M2 (enemy pressure, hold-to-shoot feel).
-* M3: jackpot. 3 in a row pauses the game, `JackpotManager` + `JackpotUI` with 3 rewards (full regeneration, critical hit ×3 for 8 s, debuff enemies 6 s at 35% speed with attacks ignored). **Stop after M3 for a playtest.**
+* Aman playtests M3. To get a jackpot quickly, set `Loaded Dice Level` on DiceManager to about 30 so the Lucky Number comes up most rolls.
+* M4: run timer to dawn (win state), wave scaling over the run, score and high score (PlayerPrefs), `MainMenuScene`, `LoadingScene`, pause (Esc / P).
 
 ## Open questions for Aman
 
 * Enemy balance is a first pass: an idle player dies in roughly 10 s. Enemy stats are in `Assets/ScriptableObject/EnemySO/`, spawn rate on `EnemySpawner`. Scaling over the run comes in M4.
 * WebGL default canvas is 960 × 600 (16:10), which cuts off the side walls of the 16:9 arena. Change to 1280 × 720 in M6? (Needs a ProjectSettings change.)
 * `companyName` is still `DefaultCompany`.
+* The reward descriptions on the jackpot buttons ("x3 for 8 seconds", "6 seconds") are typed text. If the values on `JackpotManager` are tuned, edit the button texts too.
 
 ## Ideas (not approved, do not build)
 

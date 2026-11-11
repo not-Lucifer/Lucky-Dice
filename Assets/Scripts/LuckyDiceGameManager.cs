@@ -11,6 +11,7 @@ public class LuckyDiceGameManager : MonoBehaviour
     {
         CountdownToStart,
         GamePlaying,
+        Jackpot,
         GameOver,
     }
 
@@ -27,11 +28,15 @@ public class LuckyDiceGameManager : MonoBehaviour
         Instance = this;
 
         state = State.CountdownToStart;
+
+        Time.timeScale = 1f; //timeScale is global and survives a scene reload, so make sure a new run never starts paused
     }
 
     private void Start()
     {
         Player.Instance.OnDied += Player_OnDied;
+        DiceManager.Instance.OnJackpotTriggered += DiceManager_OnJackpotTriggered;
+        JackpotManager.Instance.OnRewardChosen += JackpotManager_OnRewardChosen;
     }
 
     private void Update()
@@ -48,6 +53,8 @@ public class LuckyDiceGameManager : MonoBehaviour
                 break;
             case State.GamePlaying:
                 break;
+            case State.Jackpot:
+                break;
             case State.GameOver:
                 break;
         }
@@ -59,6 +66,20 @@ public class LuckyDiceGameManager : MonoBehaviour
         OnStateChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    private void DiceManager_OnJackpotTriggered(object sender, EventArgs e)
+    {
+        state = State.Jackpot;
+        Time.timeScale = 0f; //freezes everything that uses Time.deltaTime and the physics, the UI still works
+        OnStateChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void JackpotManager_OnRewardChosen(object sender, JackpotManager.OnRewardChosenEventArgs e)
+    {
+        state = State.GamePlaying;
+        Time.timeScale = 1f;
+        OnStateChanged?.Invoke(this, EventArgs.Empty);
+    }
+
     public bool IsCountdownToStartActive()
     {
         return state == State.CountdownToStart;
@@ -67,6 +88,11 @@ public class LuckyDiceGameManager : MonoBehaviour
     public bool IsGamePlaying()
     {
         return state == State.GamePlaying;
+    }
+
+    public bool IsJackpotActive()
+    {
+        return state == State.Jackpot;
     }
 
     public bool IsGameOver()
