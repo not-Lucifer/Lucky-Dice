@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySO
   prefab: {fileID: 8241665014718510671, guid: 942ed99f4ca8c974388a519accc4d59d, type: 3}
   enemyName: Grunt
-  healthMAX: 30
+  healthMAX: 50
   moveSpeed: 2.3
   damage: 8
   attackTimerMAX: 1

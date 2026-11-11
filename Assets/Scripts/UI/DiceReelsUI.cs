@@ -5,6 +5,7 @@ public class DiceReelsUI : MonoBehaviour
 {
     private const string EMPTY_REEL_TEXT = "-";
     private const string DAMAGE_TEXT_SUFFIX = " DMG";
+    private const string RAPID_FIRE_TEXT = "\n<size=45%>RAPID FIRE</size>"; //\n is a new line, <size> is a TextMeshPro rich text tag that makes this line smaller
 
     [SerializeField] private TextMeshProUGUI[] reelTextArray;
     [SerializeField] private TextMeshProUGUI damageText;
@@ -56,5 +57,10 @@ public class DiceReelsUI : MonoBehaviour
     private void Player_OnAttackFired(object sender, Player.OnAttackFiredEventArgs e)
     {
         damageText.text = e.damage + DAMAGE_TEXT_SUFFIX;
+
+        if (e.isLuckyFireRateBonusActive)
+        {
+            damageText.text += RAPID_FIRE_TEXT;
+        }
     }
 }

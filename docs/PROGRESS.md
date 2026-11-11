@@ -18,7 +18,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 * **Solo project** (Aman only).
 * **Controls:** WASD / arrows move, mouse aims, **E rolls the die**, **hold Left Mouse / Space to shoot**, B opens the shop (M5), Esc / P pauses (M4).
 * **Roll and attack are separate:** the roll has a 2 s cooldown shown as a countdown and bar. Shots use the number on the die (0.25 s shot cooldown). No shots before the first roll.
-* **Lucky Number doubles damage** while it is the number on the die, and **changes to a different number every 60 s** (HUD shows the countdown).
+* **Lucky Number bonus** while it is the number on the die: damage ×2 if the doubled damage is 60 or less, otherwise rate of fire ×1.5 with normal damage (fields on `Player`). Exactly 60 counts as "double". It **changes to a different number every 60 s** (HUD shows the countdown).
 * **Shop access:** a key (B) pauses the game and opens the shop.
 * **Art direction:** placeholder shapes (Circle, Square) until M6.
 * **Scene wiring:** Claude creates and wires scene objects and prefabs through the live Editor (`unity` CLI), then lists what was wired. No hand-edited YAML.
@@ -38,6 +38,8 @@ Claude: read this first each session and update it at the end. Keep it short.
   * Projectiles hit enemies through a trigger collider. Player has health 100 and armor 50, armor absorbs damage first.
   * `PlayerHealthUI`, `GameStartCountdownUI`, `GameOverUI` with a Restart button.
   * Checked in Play mode: countdown blocks rolls and spawns; enemies chase; a 7-damage shot takes exactly 7 health; armor-first maths (100/50 → 100/20 → 80/0); death shows the game over screen and freezes enemies; Restart resets health, enemies and the die; the Lucky Number changes and the HUD follows; Console clean.
+
+* **M2 playtest changes** (`M2: lucky number rapid fire rule, more enemy health`): Lucky Number bonus rule above, HUD shows `RAPID FIRE` under the damage. Enemy health raised: Grunt 30 → 50, Runner 14 → 24, Brute 140 → 220. Checked all 24 roll / lucky / upgrade cases in Play mode.
 
 ## Next step
 

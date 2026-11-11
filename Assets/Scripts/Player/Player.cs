@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
     public class OnAttackFiredEventArgs : EventArgs
     {
         public int damage;
+        public bool isLuckyFireRateBonusActive;
     }
     public event EventHandler<OnHealthChangedEventArgs> OnHealthChanged;
     public class OnHealthChangedEventArgs : EventArgs
@@ -25,6 +26,9 @@ public class Player : MonoBehaviour
     [SerializeField] private int damagePerUpgrade = 2;
     [SerializeField] private int baseDamageUpgrades; //bought in the shop in M5, change it here to test the formula
     [SerializeField] private float attackCooldownTimerMAX = 0.25f;
+    [SerializeField] private int luckyNumberDamageMultiplier = 2;
+    [SerializeField] private int luckyNumberDamageLimit = 60;
+    [SerializeField] private float luckyNumberFireRateMultiplier = 1.5f;
     [SerializeField] private float shootPointOffset = 0.7f;
     [SerializeField] private Rigidbody2D playerRigidbody2D;
     [SerializeField] private Camera mainCamera;
@@ -98,9 +102,18 @@ public class Player : MonoBehaviour
         if (!DiceManager.Instance.HasDiceNumber()) return; //nothing to multiply the damage with until the first roll
         if (attackCooldownTimer > 0f) return;
 
-        attackCooldownTimer = attackCooldownTimerMAX;
+        int damage = GetDiceDamage();
+        if (IsLuckyDamageBonusActive())
+        {
+            damage *= luckyNumberDamageMultiplier;
+        }
 
-        int damage = (baseDamage + damagePerUpgrade * baseDamageUpgrades) * DiceManager.Instance.GetDamageMultiplier();
+        attackCooldownTimer = attackCooldownTimerMAX;
+        if (IsLuckyFireRateBonusActive())
+        {
+            //1.5x rate of fire means the wait between two shots is 1.5x shorter
+            attackCooldownTimer = attackCooldownTimerMAX / luckyNumberFireRateMultiplier;
+        }
 
         Vector3 shootPosition = transform.position + (Vector3)(aimDirection * shootPointOffset);
         DiceProjectile diceProjectile = Instantiate(diceProjectilePrefab, shootPosition, Quaternion.identity);
@@ -108,8 +121,26 @@ public class Player : MonoBehaviour
 
         OnAttackFired?.Invoke(this, new OnAttackFiredEventArgs
         {
-            damage = damage
+            damage = damage,
+            isLuckyFireRateBonusActive = IsLuckyFireRateBonusActive()
         });
+    }
+
+    private int GetDiceDamage()
+    {
+        return (baseDamage + damagePerUpgrade * baseDamageUpgrades) * DiceManager.Instance.GetDiceNumber();
+    }
+
+    private bool IsLuckyDamageBonusActive()
+    {
+        //Lucky Number bonus 1: double damage, but only while the doubled damage stays within the limit
+        return DiceManager.Instance.IsDiceNumberLucky() && GetDiceDamage() * luckyNumberDamageMultiplier <= luckyNumberDamageLimit;
+    }
+
+    private bool IsLuckyFireRateBonusActive()
+    {
+        //Lucky Number bonus 2: when doubling would go past the limit, the player shoots faster instead
+        return DiceManager.Instance.IsDiceNumberLucky() && !IsLuckyDamageBonusActive();
     }
 
     public void TakeDamage(int damage)

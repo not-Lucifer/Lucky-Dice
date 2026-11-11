@@ -19,7 +19,6 @@ public class DiceManager : MonoBehaviour
 
     [SerializeField] private float rollCooldownTimerMAX = 2f;
     [SerializeField] private float luckyNumberTimerMAX = 60f;
-    [SerializeField] private int luckyNumberDamageMultiplier = 2;
     [SerializeField] private float luckyNumberWeightPerLevel = 0.8f;
     [SerializeField] private int loadedDiceLevel; //the Loaded Dice shop upgrade raises this in M5, change it here to test
 
@@ -154,14 +153,15 @@ public class DiceManager : MonoBehaviour
         return diceNumber != 0;
     }
 
-    public int GetDamageMultiplier()
+    public int GetDiceNumber()
     {
-        //the number on the die multiplies the damage, and the Lucky Number multiplies it once more
-        if (diceNumber == luckyNumber)
-        {
-            return diceNumber * luckyNumberDamageMultiplier;
-        }
         return diceNumber;
+    }
+
+    public bool IsDiceNumberLucky()
+    {
+        //checked live and not stored, because the Lucky Number can change while a number is on the die
+        return diceNumber == luckyNumber;
     }
 
     public int GetLuckyNumber()

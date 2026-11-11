@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySO
   prefab: {fileID: 6772036552299597758, guid: 3ae45853b7c26eb439290a988ed85cc7, type: 3}
   enemyName: Runner
-  healthMAX: 14
+  healthMAX: 24
   moveSpeed: 3.8
   damage: 6
   attackTimerMAX: 1

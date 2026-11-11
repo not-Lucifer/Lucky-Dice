@@ -35,7 +35,9 @@ The theme hook. Each run starts with a random **Lucky Number** (1 to 6), shown o
 
 * **Decided: the Lucky Number changes every 60 s** to a different number (Inspector field on `DiceManager`). The HUD shows a countdown to the next change.
 
-* **Decided: the Lucky Number doubles damage.** While the number on the die is the Lucky Number, shots deal `× 2` (Inspector field on `DiceManager`). Example: Lucky Number 3 → `10 × 3 × 2 = 60`.
+* **Decided: the Lucky Number bonus has two forms** (all three numbers are Inspector fields on `Player`). While the number on the die is the Lucky Number:
+  * if the doubled damage is **60 or less**, shots deal `× 2`. Example: Lucky Number 3 → `10 × 3 × 2 = 60`.
+  * if the doubled damage would be **more than 60**, damage is not doubled and the **rate of fire is `× 1.5`** instead. Example: Lucky Number 5 → 50 damage at 6 shots per second instead of 4.
 * The die is **weighted**: every face has weight 1, and the Lucky Number has `1 + loadedDiceLevel × 0.8`.
 * The shop's **Loaded Dice** upgrade raises that level, so the Lucky Number comes up more often. That also makes three-in-a-row jackpots more likely.
 * Rolling the Lucky Number gets a distinct highlight (colour, sound, bigger number popup) so the theme is obvious to a judge watching.

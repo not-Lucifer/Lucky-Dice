@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySO
   prefab: {fileID: 1217388745667138298, guid: b6ab5bc2ff32d58469bd93fc21f0ef29, type: 3}
   enemyName: Brute
-  healthMAX: 140
+  healthMAX: 220
   moveSpeed: 1.5
   damage: 18
   attackTimerMAX: 1
