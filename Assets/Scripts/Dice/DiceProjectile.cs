@@ -26,8 +26,13 @@ public class DiceProjectile : MonoBehaviour
         }
     }
 
-    public int GetDamage()
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        return damage;
+        //called by Unity when this trigger collider starts overlapping another collider
+        if (collision.TryGetComponent(out Enemy enemy))
+        {
+            enemy.TakeDamage(damage);
+            Destroy(gameObject);
+        }
     }
 }

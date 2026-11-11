@@ -8,7 +8,7 @@ Hakari's Domain (the pachinko machine in JJK) and the dice magic from Black Clov
 
 ## Core mechanic: the dice attack
 
-* **Decided (after the M1 playtest): rolling and shooting are separate buttons.** **R rolls the die.** The number stays on the die as the damage multiplier until the next roll. **Left Click / Space shoots** using that number. Nothing fires until the first roll.
+* **Decided (after the M1 playtest): rolling and shooting are separate buttons.** **E rolls the die.** The number stays on the die as the damage multiplier until the next roll. **Hold Left Click / Space to shoot** using that number. Nothing fires until the first roll.
 * Damage formula (from the notes):
 
   `damage = (baseDamage + 2 × baseDamageUpgrades) × diceNumber`
@@ -31,7 +31,9 @@ If the **same number comes up 3 times in a row**, a jackpot stage triggers and t
 
 ## Lucky Number (decided: included)
 
-The theme hook. Each run picks a random **Lucky Number** (1 to 6), shown on the HUD next to the dice reels.
+The theme hook. Each run starts with a random **Lucky Number** (1 to 6), shown on the HUD next to the dice reels.
+
+* **Decided: the Lucky Number changes every 60 s** to a different number (Inspector field on `DiceManager`). The HUD shows a countdown to the next change.
 
 * **Decided: the Lucky Number doubles damage.** While the number on the die is the Lucky Number, shots deal `× 2` (Inspector field on `DiceManager`). Example: Lucky Number 3 → `10 × 3 × 2 = 60`.
 * The die is **weighted**: every face has weight 1, and the Lucky Number has `1 + loadedDiceLevel × 0.8`.
@@ -76,7 +78,7 @@ critical ×3 for 8 s; debuff 6 s at 35% enemy speed; three enemy types (grunt, r
 | Script | Role | Key events / methods |
 |---|---|---|
 | `LuckyDiceGameManager` | Game state machine: `WaitingToStart → CountdownToStart → GamePlaying → Jackpot → GameOver` (shop pause too) | `OnStateChanged`, `OnGamePaused`, `IsGamePlaying()`, `GetGamePlayingTimerNormalized()` |
-| `GameInput` | Wraps `PlayerInputAction` | `OnAttackAction`, `OnRollAction`, `OnShopAction`, `OnPauseAction`, `GetMovementVectorNormalized()` |
+| `GameInput` | Wraps `PlayerInputAction` | `OnRollAction` (E), `OnShopAction` (B), `OnPauseAction` (Esc / P), `IsAttackPressed()`, `GetMovementVectorNormalized()` |
 | `Player` | Movement, aim, health and armor | `OnHealthChanged`, `OnDied` (health bar uses `IHasProgress`) |
 | `DiceManager` | Weighted roll, Lucky Number, last rolls, jackpot detection, cooldown | `OnDiceRolled`, `OnJackpotTriggered`, `GetLuckyNumber()` |
 | `JackpotManager` | Pauses the game, applies the chosen reward | `OnRewardChosen`, `IsCriticalActive()` |

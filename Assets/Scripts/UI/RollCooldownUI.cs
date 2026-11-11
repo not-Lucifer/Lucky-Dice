@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class RollCooldownUI : MonoBehaviour
 {
-    private const string ROLL_READY_TEXT = "ROLL [R]";
+    private const string ROLL_READY_TEXT = "ROLL [E]";
     private const string ROLL_COOLDOWN_TEXT_PREFIX = "NEXT ROLL ";
 
     [SerializeField] private TextMeshProUGUI countdownText;

@@ -12,11 +12,13 @@ public class DiceManager : MonoBehaviour
         public bool isLuckyNumber;
     }
     public event EventHandler OnJackpotTriggered;
+    public event EventHandler OnLuckyNumberChanged;
 
     private const int DICE_SIDES = 6;
     private const int JACKPOT_STREAK = 3;
 
     [SerializeField] private float rollCooldownTimerMAX = 2f;
+    [SerializeField] private float luckyNumberTimerMAX = 60f;
     [SerializeField] private int luckyNumberDamageMultiplier = 2;
     [SerializeField] private float luckyNumberWeightPerLevel = 0.8f;
     [SerializeField] private int loadedDiceLevel; //the Loaded Dice shop upgrade raises this in M5, change it here to test
@@ -26,6 +28,7 @@ public class DiceManager : MonoBehaviour
     private int lastDiceNumber;
     private int sameNumberStreak;
     private float rollCooldownTimer;
+    private float luckyNumberTimer;
 
     private void Awake()
     {
@@ -37,6 +40,7 @@ public class DiceManager : MonoBehaviour
 
         //picked in Awake so the UI can already read it in Start
         luckyNumber = UnityEngine.Random.Range(1, DICE_SIDES + 1); //UnityEngine.Random because "using System" also has a Random. The int max is exclusive, so +1
+        luckyNumberTimer = luckyNumberTimerMAX;
     }
 
     private void Start()
@@ -46,14 +50,24 @@ public class DiceManager : MonoBehaviour
 
     private void Update()
     {
+        if (!LuckyDiceGameManager.Instance.IsGamePlaying()) return;
+
         if (rollCooldownTimer > 0f)
         {
             rollCooldownTimer -= Time.deltaTime;
+        }
+
+        luckyNumberTimer -= Time.deltaTime;
+        if (luckyNumberTimer <= 0f)
+        {
+            luckyNumberTimer = luckyNumberTimerMAX;
+            ChangeLuckyNumber();
         }
     }
 
     private void GameInput_OnRollAction(object sender, EventArgs e)
     {
+        if (!LuckyDiceGameManager.Instance.IsGamePlaying()) return;
         if (!IsRollReady()) return;
 
         RollDice();
@@ -117,6 +131,19 @@ public class DiceManager : MonoBehaviour
         return DICE_SIDES; //only reached when randomWeight is exactly totalWeight (the float max is inclusive)
     }
 
+    private void ChangeLuckyNumber()
+    {
+        int newLuckyNumber = luckyNumber;
+        while (newLuckyNumber == luckyNumber)
+        {
+            //keep picking until it is a different number, so the change is always visible
+            newLuckyNumber = UnityEngine.Random.Range(1, DICE_SIDES + 1);
+        }
+        luckyNumber = newLuckyNumber;
+
+        OnLuckyNumberChanged?.Invoke(this, EventArgs.Empty);
+    }
+
     public bool IsRollReady()
     {
         return rollCooldownTimer <= 0f;
@@ -140,6 +167,11 @@ public class DiceManager : MonoBehaviour
     public int GetLuckyNumber()
     {
         return luckyNumber;
+    }
+
+    public float GetLuckyNumberTimer()
+    {
+        return luckyNumberTimer;
     }
 
     public float GetRollCooldownTimer()

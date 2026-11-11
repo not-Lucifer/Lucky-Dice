@@ -7,7 +7,6 @@ public class DiceReelsUI : MonoBehaviour
     private const string DAMAGE_TEXT_SUFFIX = " DMG";
 
     [SerializeField] private TextMeshProUGUI[] reelTextArray;
-    [SerializeField] private TextMeshProUGUI luckyNumberText;
     [SerializeField] private TextMeshProUGUI damageText;
     [SerializeField] private Color normalColor = Color.white;
     [SerializeField] private Color luckyNumberColor = Color.yellow;
@@ -18,9 +17,6 @@ public class DiceReelsUI : MonoBehaviour
     {
         DiceManager.Instance.OnDiceRolled += DiceManager_OnDiceRolled;
         Player.Instance.OnAttackFired += Player_OnAttackFired;
-
-        luckyNumberText.text = DiceManager.Instance.GetLuckyNumber().ToString();
-        luckyNumberText.color = luckyNumberColor;
 
         foreach (TextMeshProUGUI reelText in reelTextArray)
         {

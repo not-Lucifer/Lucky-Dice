@@ -10,8 +10,17 @@ public class Player : MonoBehaviour
     {
         public int damage;
     }
+    public event EventHandler<OnHealthChangedEventArgs> OnHealthChanged;
+    public class OnHealthChangedEventArgs : EventArgs
+    {
+        public float healthNormalized;
+        public float armorNormalized;
+    }
+    public event EventHandler OnDied;
 
     [SerializeField] private float moveSpeed = 6f;
+    [SerializeField] private int healthMAX = 100;
+    [SerializeField] private int armorMAX = 50;
     [SerializeField] private int baseDamage = 10;
     [SerializeField] private int damagePerUpgrade = 2;
     [SerializeField] private int baseDamageUpgrades; //bought in the shop in M5, change it here to test the formula
@@ -23,6 +32,8 @@ public class Player : MonoBehaviour
 
     private Vector2 aimDirection = Vector2.up;
     private float attackCooldownTimer;
+    private int health;
+    private int armor;
 
     private void Awake()
     {
@@ -31,21 +42,17 @@ public class Player : MonoBehaviour
             Debug.LogError("There is more than one Player instance");
         }
         Instance = this;
-    }
 
-    private void Start()
-    {
-        GameInput.Instance.OnAttackAction += GameInput_OnAttackAction;
+        health = healthMAX;
+        armor = armorMAX;
     }
 
     private void Update()
     {
-        HandleAim();
+        if (!LuckyDiceGameManager.Instance.IsGamePlaying()) return;
 
-        if (attackCooldownTimer > 0f)
-        {
-            attackCooldownTimer -= Time.deltaTime;
-        }
+        HandleAim();
+        HandleAttack();
     }
 
     private void FixedUpdate()
@@ -54,8 +61,40 @@ public class Player : MonoBehaviour
         HandleMovement();
     }
 
-    private void GameInput_OnAttackAction(object sender, EventArgs e)
+    private void HandleMovement()
     {
+        if (!LuckyDiceGameManager.Instance.IsGamePlaying())
+        {
+            playerRigidbody2D.linearVelocity = Vector2.zero; //otherwise the body keeps sliding with its last velocity
+            return;
+        }
+
+        Vector2 inputVector = GameInput.Instance.GetMovementVectorNormalized();
+
+        //velocity is already "units per second", so no Time.deltaTime. The physics engine stops the body at walls
+        playerRigidbody2D.linearVelocity = inputVector * moveSpeed;
+    }
+
+    private void HandleAim()
+    {
+        //the mouse is in screen pixels, the player is in world units, so convert before comparing
+        Vector2 aimWorldPosition = mainCamera.ScreenToWorldPoint(GameInput.Instance.GetAimScreenPosition());
+        Vector2 direction = aimWorldPosition - (Vector2)transform.position;
+
+        if (direction != Vector2.zero)
+        {
+            aimDirection = direction.normalized;
+        }
+    }
+
+    private void HandleAttack()
+    {
+        if (attackCooldownTimer > 0f)
+        {
+            attackCooldownTimer -= Time.deltaTime;
+        }
+
+        if (!GameInput.Instance.IsAttackPressed()) return;
         if (!DiceManager.Instance.HasDiceNumber()) return; //nothing to multiply the damage with until the first roll
         if (attackCooldownTimer > 0f) return;
 
@@ -73,23 +112,24 @@ public class Player : MonoBehaviour
         });
     }
 
-    private void HandleMovement()
+    public void TakeDamage(int damage)
     {
-        Vector2 inputVector = GameInput.Instance.GetMovementVectorNormalized();
+        if (health <= 0) return; //already dead
 
-        //velocity is already "units per second", so no Time.deltaTime. The physics engine stops the body at walls
-        playerRigidbody2D.linearVelocity = inputVector * moveSpeed;
-    }
+        //armor soaks up the damage first, whatever is left over goes to health
+        int armorDamage = Mathf.Min(armor, damage);
+        armor -= armorDamage;
+        health = Mathf.Max(health - (damage - armorDamage), 0);
 
-    private void HandleAim()
-    {
-        //the mouse is in screen pixels, the player is in world units, so convert before comparing
-        Vector2 aimWorldPosition = mainCamera.ScreenToWorldPoint(GameInput.Instance.GetAimScreenPosition());
-        Vector2 direction = aimWorldPosition - (Vector2)transform.position;
-
-        if (direction != Vector2.zero)
+        OnHealthChanged?.Invoke(this, new OnHealthChangedEventArgs
         {
-            aimDirection = direction.normalized;
+            healthNormalized = (float)health / healthMAX, //cast to float, int / int would throw away the decimals
+            armorNormalized = (float)armor / armorMAX
+        });
+
+        if (health == 0)
+        {
+            OnDied?.Invoke(this, EventArgs.Empty);
         }
     }
 
