@@ -4,7 +4,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 ## Status
 
-* Current milestone: **M4 done.** Next is M5 (shop).
+* Current milestone: **M5 done.** Next is M6 (polish, sound, README, WebGL build, itch.io page).
 * Unity version: `6000.6.3f1` (Unity 6.6). 2D URP 17.6.0, Input System 1.20.0, uGUI 2.6.0 (TMP included). Web Build Support installed.
 * Jam deadline: **plan against Nov 12** (Aman's choice). The jam page says submissions close Sat Nov 14, 12:00 UTC (17:30 IST), no late submissions.
 * Jam rules (from the jam page): generative AI allowed if disclosed on the submission page; credit list for all assets; WebGL build required for prizes; team of 1–5; theme counts double in judging.
@@ -20,7 +20,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 * **Controls:** WASD / arrows move, mouse aims, **E rolls the die**, **hold Left Mouse / Space to shoot**, B opens the shop (M5), Esc / P pauses (M4).
 * **Roll and attack are separate:** the roll has a 2 s cooldown shown as a countdown and bar. Shots use the number on the die (0.25 s shot cooldown). No shots before the first roll.
 * **Lucky Number bonus** while it is the number on the die: damage ×2 if the doubled damage is 60 or less, otherwise rate of fire ×1.5 with normal damage (fields on `Player`). Exactly 60 counts as "double". It **changes to a different number every 60 s** (HUD shows the countdown).
-* **Shop access:** a key (B) pauses the game and opens the shop.
+* **Shop access:** a key (B) pauses the game and opens the shop. Items: weapon upgrade, health upgrade, heal, armor repair, armor upgrade, jackpot (used with X). The cooldown upgrade and Loaded Dice were not in Aman's M5 list and are not built.
 * **Art direction:** placeholder shapes (Circle, Square) until M6.
 * **Scene wiring:** Claude creates and wires scene objects and prefabs through the live Editor (`unity` CLI), then lists what was wired. No hand-edited YAML.
 * Fixed camera (orthographic size 6) over a walled 20 × 11 arena. No Cinemachine.
@@ -55,10 +55,13 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 * **M4 playtest changes** (`M4: endless run, jackpot charge`): timer counts up (`TIME m:ss`), `IsRunWon` and the dawn screen removed, `GetDifficulty()` replaces the normalized timer, `spawnTimerFastestMAX`. `DiceManager` jackpot charge with `GetRepeatChanceNormalized()` / `GetJackpotChanceNormalized()`, new `JackpotChanceUI`. Checked: at 600 s the game is still playing and a grunt has 270 health; measured repeat rate matches the equation at charge 0 / 10 / 20 / 40; a kill adds 1 charge; a jackpot resets it.
 
+* **M5** (`M5: shop, money and buyable jackpot`): `ShopItemSO` + 6 assets, `ShopManager` (money from `Enemy.OnAnyEnemyKilled`, price per purchase, `BuyShopItem`), `Shop` state in `LuckyDiceGameManager` (`ToggleShop`, `IsShopOpen`), `ShopUI` + `ShopItemSingleUI` (template copied per item), `MoneyUI`. `Player` gets `AddBaseDamageUpgrade`, `IncreaseHealthMax`, `IncreaseArmorMax`, `HealHealth`, `RepairArmor`. `Jackpot` input action on X, `JackpotManager` holds jackpot tokens and calls `DiceManager.TriggerBoughtJackpot()`.
+  * Checked in Play mode: kills pay money; buying is refused with the shop closed; B opens the shop and freezes time; all six items apply their effect and raise their price; heal / repair are blocked when full; X is ignored in the shop and with no tokens, and opens the jackpot screen otherwise without touching the jackpot charge; Console clean.
+
 ## Next step
 
-* Aman checks the endless difficulty curve and whether the jackpot chance feels right.
-* M5: shop on B (pauses the game). Currency from kills, damage upgrade (+2), roll cooldown upgrade (-9%), Loaded Dice (Lucky Number weight).
+* Aman playtests the shop prices and money income.
+* M6: sound (needs a free-licence pack Aman picks), pachinko-style visuals, README with the AI-assisted line, WebGL build, itch.io page with the AI disclosure and asset credits.
 
 ## Open questions for Aman
 

@@ -14,6 +14,7 @@ public class LuckyDiceGameManager : MonoBehaviour
         CountdownToStart,
         GamePlaying,
         Jackpot,
+        Shop,
         GameOver,
     }
 
@@ -40,6 +41,7 @@ public class LuckyDiceGameManager : MonoBehaviour
     private void Start()
     {
         GameInput.Instance.OnPauseAction += GameInput_OnPauseAction;
+        GameInput.Instance.OnShopAction += GameInput_OnShopAction;
         Player.Instance.OnDied += Player_OnDied;
         DiceManager.Instance.OnJackpotTriggered += DiceManager_OnJackpotTriggered;
         JackpotManager.Instance.OnRewardChosen += JackpotManager_OnRewardChosen;
@@ -62,6 +64,8 @@ public class LuckyDiceGameManager : MonoBehaviour
                 break;
             case State.Jackpot:
                 break;
+            case State.Shop:
+                break;
             case State.GameOver:
                 break;
         }
@@ -70,6 +74,11 @@ public class LuckyDiceGameManager : MonoBehaviour
     private void GameInput_OnPauseAction(object sender, EventArgs e)
     {
         TogglePauseGame();
+    }
+
+    private void GameInput_OnShopAction(object sender, EventArgs e)
+    {
+        ToggleShop();
     }
 
     private void Player_OnDied(object sender, EventArgs e)
@@ -90,6 +99,23 @@ public class LuckyDiceGameManager : MonoBehaviour
         state = State.GamePlaying;
         Time.timeScale = 1f;
         OnStateChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void ToggleShop()
+    {
+        if (state == State.Shop)
+        {
+            state = State.GamePlaying;
+            Time.timeScale = 1f;
+            OnStateChanged?.Invoke(this, EventArgs.Empty);
+        }
+        else if (IsGamePlaying())
+        {
+            //the shop is its own state, so the game is frozen and nothing else can open on top of it
+            state = State.Shop;
+            Time.timeScale = 0f;
+            OnStateChanged?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     public void TogglePauseGame()
@@ -123,6 +149,11 @@ public class LuckyDiceGameManager : MonoBehaviour
     public bool IsJackpotActive()
     {
         return state == State.Jackpot;
+    }
+
+    public bool IsShopOpen()
+    {
+        return state == State.Shop;
     }
 
     public bool IsGameOver()

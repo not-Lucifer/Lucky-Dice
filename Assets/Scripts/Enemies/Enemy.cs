@@ -7,6 +7,7 @@ public class Enemy : MonoBehaviour
     public class OnAnyEnemyKilledEventArgs : EventArgs
     {
         public int scoreValue;
+        public int moneyValue;
     }
 
     public static void ResetStaticData()
@@ -87,7 +88,8 @@ public class Enemy : MonoBehaviour
         {
             OnAnyEnemyKilled?.Invoke(this, new OnAnyEnemyKilledEventArgs
             {
-                scoreValue = enemySO.scoreValue
+                scoreValue = enemySO.scoreValue,
+                moneyValue = enemySO.moneyValue
             });
 
             Destroy(gameObject);

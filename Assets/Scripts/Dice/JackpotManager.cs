@@ -25,6 +25,7 @@ public class JackpotManager : MonoBehaviour
 
     private float criticalTimer;
     private float debuffTimer;
+    private int jackpotTokens; //jackpots bought in the shop and not used yet
 
     private void Awake()
     {
@@ -33,6 +34,11 @@ public class JackpotManager : MonoBehaviour
             Debug.LogError("There is more than one JackpotManager instance");
         }
         Instance = this;
+    }
+
+    private void Start()
+    {
+        GameInput.Instance.OnJackpotAction += GameInput_OnJackpotAction;
     }
 
     private void Update()
@@ -46,6 +52,25 @@ public class JackpotManager : MonoBehaviour
         {
             debuffTimer -= Time.deltaTime;
         }
+    }
+
+    private void GameInput_OnJackpotAction(object sender, EventArgs e)
+    {
+        if (!LuckyDiceGameManager.Instance.IsGamePlaying()) return;
+        if (jackpotTokens <= 0) return;
+
+        jackpotTokens--;
+        DiceManager.Instance.TriggerBoughtJackpot();
+    }
+
+    public void AddJackpotToken()
+    {
+        jackpotTokens++;
+    }
+
+    public int GetJackpotTokens()
+    {
+        return jackpotTokens;
     }
 
     public void ChooseReward(Reward reward)

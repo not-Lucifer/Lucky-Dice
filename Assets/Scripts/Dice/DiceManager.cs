@@ -175,6 +175,12 @@ public class DiceManager : MonoBehaviour
         OnLuckyNumberChanged?.Invoke(this, EventArgs.Empty);
     }
 
+    public void TriggerBoughtJackpot()
+    {
+        //a jackpot bought in the shop opens the same reward screen, but it does not touch the streak or the charge
+        OnJackpotTriggered?.Invoke(this, EventArgs.Empty);
+    }
+
     public bool IsRollReady()
     {
         return rollCooldownTimer <= 0f;

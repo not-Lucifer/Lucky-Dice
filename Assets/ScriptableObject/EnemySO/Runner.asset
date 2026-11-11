@@ -19,6 +19,7 @@ MonoBehaviour:
   damage: 6
   attackTimerMAX: 1
   scoreValue: 8
+  moneyValue: 2
   healthGrowth: 2.2
   moveSpeedGrowth: 0.35
   damageGrowth: 0.8

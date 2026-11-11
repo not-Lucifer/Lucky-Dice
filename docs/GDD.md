@@ -61,12 +61,22 @@ The theme hook. Each run starts with a random **Lucky Number** (1 to 6), shown o
 * The HUD clock shows the time survived.
 * Difficulty is `time survived / difficultyTimerMAX` (300 s, Inspector field on the game manager). It starts at 0 and keeps growing, so enemies spawn stronger and faster the longer the run lasts.
 
-## Game design (still to do in the notes)
+## Shop (decided by Aman for M5)
 
-* **Enemy difficulty:** scaling over the run.
-* **Shop:** purchases are made with currency dropped by enemies.
-  * A **skill-set stack** bought from the shop, for example reducing the dice-roll cooldown.
-  * **Permanent base-damage increase**, which feeds the formula above (`baseDamageUpgrades`).
+* **Money** drops from kills: Grunt $3, Runner $2, Brute $12 (`EnemySO.moneyValue`). It resets every run.
+* **B opens the shop** and freezes the game. B or the Close button closes it.
+* Items are `ShopItemSO` assets. Each purchase raises that item's next price by `costIncreasePerPurchase`.
+
+| Item | Effect | First price | Price increase |
+|---|---|---|---|
+| Weapon upgrade | +2 base damage (`baseDamageUpgrades` in the formula) | $20 | +$15 |
+| Health upgrade | +25 maximum health | $25 | +$15 |
+| Heal | Health back to full. Cannot be bought at full health | $15 | +$5 |
+| Armor repair | Armor back to full. Cannot be bought at full armor | $12 | +$4 |
+| Armor upgrade | +25 maximum armor | $25 | +$15 |
+| Jackpot | Holds one jackpot. **Press X during play** to open the reward screen | $60 | +$30 |
+
+* Not built: the roll-cooldown upgrade and Loaded Dice from the earlier plan. Aman's M5 list did not include them. Each would be one new `ItemType` case plus one asset.
 
 ## Decisions made
 
@@ -91,7 +101,7 @@ critical: every shot deals 400 for 8 s; debuff 6 s at 35% enemy speed; three ene
 | Script | Role | Key events / methods |
 |---|---|---|
 | `LuckyDiceGameManager` | Game state machine: `WaitingToStart → CountdownToStart → GamePlaying → Jackpot → GameOver` (shop pause too) | `OnStateChanged`, `OnGamePaused`, `IsGamePlaying()`, `GetGamePlayingTimerNormalized()` |
-| `GameInput` | Wraps `PlayerInputAction` | `OnRollAction` (E), `OnShopAction` (B), `OnPauseAction` (Esc / P), `IsAttackPressed()`, `GetMovementVectorNormalized()` |
+| `GameInput` | Wraps `PlayerInputAction` | `OnRollAction` (E), `OnShopAction` (B), `OnJackpotAction` (X), `OnPauseAction` (Esc / P), `IsAttackPressed()`, `GetMovementVectorNormalized()` |
 | `Player` | Movement, aim, health and armor | `OnHealthChanged`, `OnDied` (health bar uses `IHasProgress`) |
 | `DiceManager` | Weighted roll, Lucky Number, last rolls, jackpot detection, cooldown | `OnDiceRolled`, `OnJackpotTriggered`, `GetLuckyNumber()` |
 | `JackpotManager` | Pauses the game, applies the chosen reward | `OnRewardChosen`, `IsCriticalActive()` |
@@ -109,7 +119,7 @@ critical: every shot deals 400 for 8 s; debuff 6 s at 35% enemy speed; three ene
 | **M2** | Enemies chase the player. Health, armor, death, game-over state | You can die and restart |
 | **M3** | Jackpot: 3 in a row pauses the game, shows 3 reward choices, and each reward works | All 3 rewards are testable |
 | **M4** | Endless run with a survival clock, wave scaling, score and high score (PlayerPrefs), main menu and loader, jackpot charge | A full run from menu to game over works |
-| **M5** | Shop: currency, damage upgrade, cooldown upgrade, Loaded Dice (Lucky Number weight) | Upgrades visibly change gameplay |
+| **M5** | Shop: money from kills, weapon / health / armor upgrades, heal, armor repair, buyable jackpot on X | Upgrades visibly change gameplay |
 | **M6** | Polish: pachinko-style visuals, sound, jackpot juice, README (with the AI-assisted line), WebGL build, itch.io page | Submitted before the deadline |
 
 After M1 and M3, stop and let Aman playtest before continuing.

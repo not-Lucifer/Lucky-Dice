@@ -189,6 +189,57 @@ public class Player : MonoBehaviour
         });
     }
 
+    public void AddBaseDamageUpgrade()
+    {
+        baseDamageUpgrades++;
+    }
+
+    public void IncreaseHealthMax(int amount)
+    {
+        //the new health points are filled straight away, otherwise the upgrade would look like damage on the bar
+        healthMAX += amount;
+        health += amount;
+        RaiseHealthChanged();
+    }
+
+    public void IncreaseArmorMax(int amount)
+    {
+        armorMAX += amount;
+        armor += amount;
+        RaiseHealthChanged();
+    }
+
+    public void HealHealth()
+    {
+        health = healthMAX;
+        RaiseHealthChanged();
+    }
+
+    public void RepairArmor()
+    {
+        armor = armorMAX;
+        RaiseHealthChanged();
+    }
+
+    public bool IsHealthFull()
+    {
+        return health >= healthMAX;
+    }
+
+    public bool IsArmorFull()
+    {
+        return armor >= armorMAX;
+    }
+
+    private void RaiseHealthChanged()
+    {
+        OnHealthChanged?.Invoke(this, new OnHealthChangedEventArgs
+        {
+            healthNormalized = (float)health / healthMAX,
+            armorNormalized = (float)armor / armorMAX
+        });
+    }
+
     public Vector2 GetAimDirectionNormalized()
     {
         return aimDirection;

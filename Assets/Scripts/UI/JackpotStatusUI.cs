@@ -5,13 +5,15 @@ public class JackpotStatusUI : MonoBehaviour
 {
     private const string CRITICAL_TEXT_PREFIX = "CRITICAL HIT ";
     private const string DEBUFF_TEXT_PREFIX = "ENEMIES DEBUFFED ";
+    private const string TOKEN_TEXT_PREFIX = "[X] JACKPOT x";
 
     [SerializeField] private TextMeshProUGUI criticalText;
     [SerializeField] private TextMeshProUGUI debuffText;
+    [SerializeField] private TextMeshProUGUI tokenText;
 
     private void Update()
     {
-        //each line is only visible while its reward is running, with the seconds that are left
+        //each line is only visible while it has something to say
         if (JackpotManager.Instance.IsCriticalActive())
         {
             criticalText.gameObject.SetActive(true);
@@ -30,6 +32,16 @@ public class JackpotStatusUI : MonoBehaviour
         else
         {
             debuffText.gameObject.SetActive(false);
+        }
+
+        if (JackpotManager.Instance.GetJackpotTokens() > 0)
+        {
+            tokenText.gameObject.SetActive(true);
+            tokenText.text = TOKEN_TEXT_PREFIX + JackpotManager.Instance.GetJackpotTokens();
+        }
+        else
+        {
+            tokenText.gameObject.SetActive(false);
         }
     }
 }

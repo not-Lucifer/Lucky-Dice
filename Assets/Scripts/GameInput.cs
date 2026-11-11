@@ -8,6 +8,7 @@ public class GameInput : MonoBehaviour
 
     public event EventHandler OnRollAction;
     public event EventHandler OnShopAction;
+    public event EventHandler OnJackpotAction;
     public event EventHandler OnPauseAction;
 
     private PlayerInputAction playerInputAction;
@@ -25,6 +26,7 @@ public class GameInput : MonoBehaviour
 
         playerInputAction.Player.Roll.performed += Roll_performed;
         playerInputAction.Player.Shop.performed += Shop_performed;
+        playerInputAction.Player.Jackpot.performed += Jackpot_performed;
         playerInputAction.Player.Pause.performed += Pause_performed;
     }
 
@@ -33,6 +35,7 @@ public class GameInput : MonoBehaviour
         //unsubscribe and dispose, otherwise the old input object keeps firing after the scene reloads
         playerInputAction.Player.Roll.performed -= Roll_performed;
         playerInputAction.Player.Shop.performed -= Shop_performed;
+        playerInputAction.Player.Jackpot.performed -= Jackpot_performed;
         playerInputAction.Player.Pause.performed -= Pause_performed;
 
         playerInputAction.Player.Disable(); //Unity logs a leak error if an enabled action map is thrown away
@@ -47,6 +50,11 @@ public class GameInput : MonoBehaviour
     private void Shop_performed(InputAction.CallbackContext obj)
     {
         OnShopAction?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void Jackpot_performed(InputAction.CallbackContext obj)
+    {
+        OnJackpotAction?.Invoke(this, EventArgs.Empty);
     }
 
     private void Pause_performed(InputAction.CallbackContext obj)
