@@ -3,17 +3,35 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    public static event EventHandler<OnAnyEnemyKilledEventArgs> OnAnyEnemyKilled;
+    public class OnAnyEnemyKilledEventArgs : EventArgs
+    {
+        public int scoreValue;
+    }
+
+    public static void ResetStaticData()
+    {
+        OnAnyEnemyKilled = null;
+    }
+
     public event EventHandler OnDamaged;
 
     [SerializeField] private EnemySO enemySO;
     [SerializeField] private Rigidbody2D enemyRigidbody2D;
 
     private int health;
+    private float moveSpeed;
+    private int damage;
     private float attackTimer;
 
     private void Awake()
     {
-        health = enemySO.healthMAX;
+        //difficulty is 0 at the start of the run and 1 at dawn, so enemies that spawn later are stronger
+        float difficulty = LuckyDiceGameManager.Instance.GetGamePlayingTimerNormalized();
+
+        health = Mathf.RoundToInt(enemySO.healthMAX * (1f + difficulty * enemySO.healthGrowth));
+        moveSpeed = enemySO.moveSpeed * (1f + difficulty * enemySO.moveSpeedGrowth);
+        damage = Mathf.RoundToInt(enemySO.damage * (1f + difficulty * enemySO.damageGrowth));
     }
 
     private void Update()
@@ -35,13 +53,13 @@ public class Enemy : MonoBehaviour
         //chase: always move straight toward the player. Other enemies are solid, so they push each other apart
         Vector2 moveDirection = (Player.Instance.transform.position - transform.position).normalized;
 
-        float moveSpeed = enemySO.moveSpeed;
+        float currentMoveSpeed = moveSpeed;
         if (JackpotManager.Instance.IsDebuffActive())
         {
-            moveSpeed *= JackpotManager.Instance.GetDebuffMoveSpeedMultiplier();
+            currentMoveSpeed *= JackpotManager.Instance.GetDebuffMoveSpeedMultiplier();
         }
 
-        enemyRigidbody2D.linearVelocity = moveDirection * moveSpeed;
+        enemyRigidbody2D.linearVelocity = moveDirection * currentMoveSpeed;
     }
 
     private void OnCollisionStay2D(Collision2D collision)
@@ -52,19 +70,26 @@ public class Enemy : MonoBehaviour
 
         if (collision.gameObject.TryGetComponent(out Player player))
         {
-            player.TakeDamage(enemySO.damage);
+            player.TakeDamage(damage);
             attackTimer = enemySO.attackTimerMAX; //so touching the player hurts once per attack, not every physics step
         }
     }
 
     public void TakeDamage(int damage)
     {
+        if (health <= 0) return; //already dying, two shots can land in the same frame
+
         health -= damage;
 
         OnDamaged?.Invoke(this, EventArgs.Empty);
 
         if (health <= 0)
         {
+            OnAnyEnemyKilled?.Invoke(this, new OnAnyEnemyKilledEventArgs
+            {
+                scoreValue = enemySO.scoreValue
+            });
+
             Destroy(gameObject);
         }
     }

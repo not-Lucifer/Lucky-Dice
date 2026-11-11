@@ -4,7 +4,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 ## Status
 
-* Current milestone: **M3 done, waiting for Aman's playtest.** Next is M4 (timer to dawn, wave scaling, score, menu).
+* Current milestone: **M4 done.** Next is M5 (shop).
 * Unity version: `6000.6.3f1` (Unity 6.6). 2D URP 17.6.0, Input System 1.20.0, uGUI 2.6.0 (TMP included). Web Build Support installed.
 * Jam deadline: **plan against Nov 12** (Aman's choice). The jam page says submissions close Sat Nov 14, 12:00 UTC (17:30 IST), no late submissions.
 * Jam rules (from the jam page): generative AI allowed if disclosed on the submission page; credit list for all assets; WebGL build required for prizes; team of 1–5; theme counts double in judging.
@@ -44,16 +44,26 @@ Claude: read this first each session and update it at the end. Keep it short.
 * **M3** (`M3: jackpot with three rewards`): `LuckyDiceGameManager` gets a `Jackpot` state that sets `Time.timeScale = 0`. `JackpotManager` applies the chosen reward and raises `OnRewardChosen`, which resumes the game. `JackpotUI` (three buttons), `JackpotStatusUI` (time left on critical and debuff). `Player.HealFull()`. Enemies move at 35% speed, cannot attack and turn grey while debuffed.
   * Checked in Play mode: three identical rolls open the jackpot screen and freeze time; rolling is blocked while it is open; full regeneration 60/0 → 100/50; critical 50 → 150 damage for 8 s; debuff slows enemies to 35% and they deal no damage for 6 s, then attacks resume; Console clean.
 
+* **M4** (`M4: timer to dawn, scaling, score, menu, pause`):
+  * `LuckyDiceGameManager`: run timer (`gamePlayingTimerMAX`, 300 s), dawn = run won, pause (Esc / P) with `OnGamePaused` / `OnGameUnpaused`. `IsGamePlaying()` is false while paused.
+  * Difficulty is `GetGamePlayingTimerNormalized()` (0 at start, 1 at dawn). Enemies read it when they spawn and scale health, speed and damage by the growth values in their `EnemySO` (2.2 / 0.35 / 0.8). Spawn interval goes from 1.5 s to 0.4 s.
+  * `ScoreManager` (score per kill from `EnemySO.scoreValue`, high score in PlayerPrefs), static `Enemy.OnAnyEnemyKilled` + `ResetStaticDataManager`.
+  * `MainMenuScene` (`MainMenuUI`), `LoadingScene` (`LoaderCallback`), `Loader` now goes through the loading scene. Build settings order: MainMenuScene, LoadingScene, GameScene.
+  * `GamePlayingClockUI`, `ScoreUI`, `GamePauseUI`; `GameOverUI` shows won / lost title, score, high score, Restart and Main Menu.
+  * Checked in Play mode starting from the menu: Play loads the game; grunt health 50 / 105 / 160 at start / half / dawn; 2 kills = +20 score; pause and resume; timer end shows "DAWN! YOU SURVIVED" and saves the high score; Main Menu returns with the high score shown; Console clean.
+
 ## Next step
 
-* Aman playtests M3. To get a jackpot quickly, set `Loaded Dice Level` on DiceManager to about 30 so the Lucky Number comes up most rolls.
-* M4: run timer to dawn (win state), wave scaling over the run, score and high score (PlayerPrefs), `MainMenuScene`, `LoadingScene`, pause (Esc / P).
+* Aman plays a full 5 minute run and judges the difficulty curve and run length.
+* M5: shop on B (pauses the game). Currency from kills, damage upgrade (+2), roll cooldown upgrade (-9%), Loaded Dice (Lucky Number weight).
 
 ## Open questions for Aman
 
 * Enemy balance is a first pass: an idle player dies in roughly 10 s. Enemy stats are in `Assets/ScriptableObject/EnemySO/`, spawn rate on `EnemySpawner`. Scaling over the run comes in M4.
 * WebGL default canvas is 960 × 600 (16:10), which cuts off the side walls of the 16:9 arena. Change to 1280 × 720 in M6? (Needs a ProjectSettings change.)
 * `companyName` is still `DefaultCompany`.
+* The 5 minute run and the difficulty curve are untested by a human. Run length is `Game Playing Timer MAX` on LuckyDiceGameManager.
+* The win title on the game over screen is the same red as the loss title. Recolour in M6.
 * The reward descriptions on the jackpot buttons ("x3 for 8 seconds", "6 seconds") are typed text. If the values on `JackpotManager` are tuned, edit the button texts too.
 
 ## Ideas (not approved, do not build)
