@@ -19,7 +19,7 @@ public class JackpotManager : MonoBehaviour
     }
 
     [SerializeField] private float criticalTimerMAX = 8f;
-    [SerializeField] private int criticalDamageMultiplier = 3;
+    [SerializeField] private int criticalDamage = 400;
     [SerializeField] private float debuffTimerMAX = 6f;
     [SerializeField] private float debuffMoveSpeedMultiplier = 0.35f;
 
@@ -76,9 +76,9 @@ public class JackpotManager : MonoBehaviour
         return criticalTimer > 0f;
     }
 
-    public int GetCriticalDamageMultiplier()
+    public int GetCriticalDamage()
     {
-        return criticalDamageMultiplier;
+        return criticalDamage;
     }
 
     public float GetCriticalTimer()

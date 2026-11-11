@@ -132,8 +132,8 @@ public class Player : MonoBehaviour
         }
         if (JackpotManager.Instance.IsCriticalActive())
         {
-            //the jackpot critical stacks on top of the dice and the Lucky Number
-            damage *= JackpotManager.Instance.GetCriticalDamageMultiplier();
+            //the jackpot critical replaces the dice damage: every shot deals this fixed amount while it lasts
+            damage = JackpotManager.Instance.GetCriticalDamage();
         }
 
         return damage;

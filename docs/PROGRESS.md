@@ -43,7 +43,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 * **M2 playtest changes** (`M2: lucky number rapid fire rule, more enemy health`): Lucky Number bonus rule above, HUD shows `RAPID FIRE` under the damage. Enemy health raised: Grunt 30 → 50, Runner 14 → 24, Brute 140 → 220. Checked all 24 roll / lucky / upgrade cases in Play mode.
 
 * **M3** (`M3: jackpot with three rewards`): `LuckyDiceGameManager` gets a `Jackpot` state that sets `Time.timeScale = 0`. `JackpotManager` applies the chosen reward and raises `OnRewardChosen`, which resumes the game. `JackpotUI` (three buttons), `JackpotStatusUI` (time left on critical and debuff). `Player.HealFull()`. Enemies move at 35% speed, cannot attack and turn grey while debuffed.
-  * Checked in Play mode: three identical rolls open the jackpot screen and freeze time; rolling is blocked while it is open; full regeneration 60/0 → 100/50; critical 50 → 150 damage for 8 s; debuff slows enemies to 35% and they deal no damage for 6 s, then attacks resume; Console clean.
+  * Checked in Play mode: three identical rolls open the jackpot screen and freeze time; rolling is blocked while it is open; full regeneration 60/0 → 100/50; critical (was ×3, now a flat 400 per shot) for 8 s; debuff slows enemies to 35% and they deal no damage for 6 s, then attacks resume; Console clean.
 
 * **M4** (`M4: timer to dawn, scaling, score, menu, pause`):
   * `LuckyDiceGameManager`: run timer (`gamePlayingTimerMAX`, 300 s), dawn = run won, pause (Esc / P) with `OnGamePaused` / `OnGameUnpaused`. `IsGamePlaying()` is false while paused.

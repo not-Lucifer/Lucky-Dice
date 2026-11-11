@@ -24,7 +24,7 @@ If the **same number comes up 3 times in a row**, a jackpot stage triggers and t
 | Reward | Effect |
 |---|---|
 | **Full regeneration** | Health and armor are fully healed. |
-| **Critical hit** | Amplified damage (for a limited time). |
+| **Critical hit** | Every shot deals a flat 400 damage for 8 s, whatever is on the die (decided, replaces the earlier ×3). |
 | **Debuff enemies** | A short-duration debuff on enemies. Enemy attacks are neglected (ignored) while it lasts. |
 
 **Decided: exactly 3 rewards** (full health, critical / heavy damage hit, debuff enemy). Enemy attacks being neglected is part of the debuff, not a fourth reward.
@@ -84,7 +84,7 @@ The theme hook. Each run starts with a random **Lucky Number** (1 to 6), shown o
 
 Put these in the Inspector or in SOs, not in code:
 player HP 100 and armor 50; d6; base damage 10; shop damage upgrade +2; roll cooldown 2 s (−9% per cooldown upgrade, minimum to be tuned); shot cooldown 0.25 s;
-critical ×3 for 8 s; debuff 6 s at 35% enemy speed; three enemy types (grunt, runner, brute) with health and speed growing as the run progresses.
+critical: every shot deals 400 for 8 s; debuff 6 s at 35% enemy speed; three enemy types (grunt, runner, brute) with health and speed growing as the run progresses.
 
 ## Suggested architecture (Kitchen Chaos pattern)
 
