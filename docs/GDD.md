@@ -1,0 +1,98 @@
+# Lucky Dice — Game Design (from Aman's notes)
+
+Jam: **Unity Game Jam 2026**. Theme: **Lucky Number**. Platform: PC and WebGL (itch.io). 2D top-down, single player.
+
+## Inspiration
+
+Hakari's Domain (the pachinko machine in JJK) and the dice magic from Black Clover (David Swallow). Aman's reference images are for mood: slot-machine and pachinko visuals, a jackpot that feels like an event.
+
+## Core mechanic: the dice attack
+
+* Every attack **rolls a die**. The number rolled sets the attack's strength.
+* Damage formula (from the notes):
+
+  `damage = (baseDamage + 2 × baseDamageUpgrades) × diceNumber`
+
+  Example: base 10 and a roll of 6 → `10 × 6 = 60`.
+* The dice roll has a **cooldown**.
+
+## Jackpot
+
+If the **same number comes up 3 times in a row**, a jackpot stage triggers and the player picks one reward:
+
+| Reward | Effect |
+|---|---|
+| **Full regeneration** | Health and armor are fully healed. |
+| **Critical hit** | Amplified damage (for a limited time). |
+| **Debuff enemies** | A short-duration debuff on enemies. Enemy attacks are neglected (ignored) while it lasts. |
+
+**Decided: exactly 3 rewards** (full health, critical / heavy damage hit, debuff enemy). Enemy attacks being neglected is part of the debuff, not a fourth reward.
+
+## Lucky Number (decided: included)
+
+The theme hook. Each run picks a random **Lucky Number** (1 to 6), shown on the HUD next to the dice reels.
+
+* The die is **weighted**: every face has weight 1, and the Lucky Number has `1 + loadedDiceLevel × 0.8`.
+* The shop's **Loaded Dice** upgrade raises that level, so the Lucky Number comes up more often. That also makes three-in-a-row jackpots more likely.
+* Rolling the Lucky Number gets a distinct highlight (colour, sound, bigger number popup) so the theme is obvious to a judge watching.
+
+## Game loop
+
+* **Decided:** a run lasts **2–5 minutes until dawn**, with a **high-score system**. Aman's notes originally said 20 minutes, but jam judges play many entries.
+  Make the run length a `[SerializeField]` field on the game manager (start at 300 s and tune down toward 120 s if it drags).
+  Wave scaling and shop costs must be tuned for this short run.
+* The player survives waves of enemies that get harder over time.
+* Dawn arrives when the timer ends, and the run is won. Dying ends the run early.
+
+## Game design (still to do in the notes)
+
+* **Enemy difficulty:** scaling over the run.
+* **Shop:** purchases are made with currency dropped by enemies.
+  * A **skill-set stack** bought from the shop, for example reducing the dice-roll cooldown.
+  * **Permanent base-damage increase**, which feeds the formula above (`baseDamageUpgrades`).
+
+## Decisions made
+
+* Run length is 2–5 minutes, with the length as an Inspector field.
+* Exactly 3 jackpot rewards: full health, critical / heavy damage hit, debuff enemy.
+* The Lucky Number mechanic is included.
+
+## Open decisions (ask Aman before building)
+
+1. **Shop access:** a key that pauses the game, or a shop screen between waves?
+2. **Art direction:** placeholder shapes until M6, or a quick pachinko look from the start?
+3. **Jam deadline and rules:** AI-assisted work, asset licences, and the submission format.
+
+## Starting values (from a first-pass prototype, untested, tune in play)
+
+Put these in the Inspector or in SOs, not in code:
+player HP 100 and armor 50; d6; base damage 10; shop damage upgrade +2; roll cooldown 0.55 s (−9% per cooldown upgrade, minimum 0.12 s);
+critical ×3 for 8 s; debuff 6 s at 35% enemy speed; three enemy types (grunt, runner, brute) with health and speed growing as the run progresses.
+
+## Suggested architecture (Kitchen Chaos pattern)
+
+| Script | Role | Key events / methods |
+|---|---|---|
+| `LuckyDiceGameManager` | Game state machine: `WaitingToStart → CountdownToStart → GamePlaying → Jackpot → GameOver` (shop pause too) | `OnStateChanged`, `OnGamePaused`, `IsGamePlaying()`, `GetGamePlayingTimerNormalized()` |
+| `GameInput` | Wraps `PlayerInputAction` | `OnAttackAction`, `OnShopAction`, `OnPauseAction`, `GetMovementVectorNormalized()` |
+| `Player` | Movement, aim, health and armor | `OnHealthChanged`, `OnDied` (health bar uses `IHasProgress`) |
+| `DiceManager` | Weighted roll, Lucky Number, last rolls, jackpot detection, cooldown | `OnDiceRolled`, `OnJackpotTriggered`, `GetLuckyNumber()` |
+| `JackpotManager` | Pauses the game, applies the chosen reward | `OnRewardChosen`, `IsCriticalActive()` |
+| `EnemySpawner`, `Enemy`, `EnemySO` | Waves, enemy stats and chasing | `OnAnyEnemyKilled` (static, reset via `ResetStaticDataManager`) |
+| `ShopManager`, `ShopItemSO` | Currency, purchases, upgrade levels | `OnShopItemBought` |
+| `SoundManager`, `AudioClipRefSO` | All sound effects | |
+| UI: `DiceReelsUI`, `JackpotUI`, `ShopUI`, `GamePlayingClockUI`, `GameOverUI`, `ProgressBarUI` | Show and hide, subscribe to events | |
+
+## Milestones (one commit each)
+
+| # | Milestone | Done when |
+|---|---|---|
+| **M0** | Project check: Unity version, packages, `GameScene`, Input Actions, `.gitignore` | Empty scene runs, `GameInput` raises a test event |
+| **M1** | Player moves and aims. Attack rolls a weighted die and fires a shot. Damage uses the formula. A random Lucky Number is picked and shown | Shots deal `(10 + 2·n) × roll`, the rolled number shows on screen, and rolling the Lucky Number is highlighted |
+| **M2** | Enemies chase the player. Health, armor, death, game-over state | You can die and restart |
+| **M3** | Jackpot: 3 in a row pauses the game, shows 3 reward choices, and each reward works | All 3 rewards are testable |
+| **M4** | Timer to dawn, wave scaling, score and high score (PlayerPrefs), main menu and loader | A full run from menu to game over works |
+| **M5** | Shop: currency, damage upgrade, cooldown upgrade, Loaded Dice (Lucky Number weight) | Upgrades visibly change gameplay |
+| **M6** | Polish: pachinko-style visuals, sound, jackpot juice, README (with the AI-assisted line), WebGL build, itch.io page | Submitted before the deadline |
+
+After M1 and M3, stop and let Aman playtest before continuing.
