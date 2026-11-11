@@ -17,6 +17,6 @@ MonoBehaviour:
   description: 'Hold a jackpot.
 
     Press X in the game to use it'
-  cost: 60
+  cost: 300
   costIncreasePerPurchase: 30
   amount: 1

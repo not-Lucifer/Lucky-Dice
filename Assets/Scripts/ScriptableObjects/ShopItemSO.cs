@@ -11,6 +11,8 @@ public class ShopItemSO : ScriptableObject
         ArmorRepair,
         ArmorUpgrade,
         Jackpot,
+        RollCooldownUpgrade,
+        LoadedDice,
     }
 
     public ItemType itemType;

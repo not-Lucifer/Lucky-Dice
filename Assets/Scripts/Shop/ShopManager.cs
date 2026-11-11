@@ -69,6 +69,12 @@ public class ShopManager : MonoBehaviour
             case ShopItemSO.ItemType.Jackpot:
                 JackpotManager.Instance.AddJackpotToken();
                 break;
+            case ShopItemSO.ItemType.RollCooldownUpgrade:
+                DiceManager.Instance.UpgradeRollCooldown();
+                break;
+            case ShopItemSO.ItemType.LoadedDice:
+                DiceManager.Instance.AddLoadedDiceLevel();
+                break;
         }
 
         OnMoneyChanged?.Invoke(this, EventArgs.Empty);
@@ -82,13 +88,15 @@ public class ShopManager : MonoBehaviour
             return false;
         }
 
-        //healing at full health or repairing full armor would only waste money
+        //healing at full health, repairing full armor or speeding up a roll that is already at its fastest would only waste money
         switch (shopItemSO.itemType)
         {
             case ShopItemSO.ItemType.Heal:
                 return !Player.Instance.IsHealthFull();
             case ShopItemSO.ItemType.ArmorRepair:
                 return !Player.Instance.IsArmorFull();
+            case ShopItemSO.ItemType.RollCooldownUpgrade:
+                return !DiceManager.Instance.IsRollCooldownFastest();
             default:
                 return true;
         }

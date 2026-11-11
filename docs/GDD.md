@@ -74,9 +74,10 @@ The theme hook. Each run starts with a random **Lucky Number** (1 to 6), shown o
 | Heal | Health back to full. Cannot be bought at full health | $15 | +$5 |
 | Armor repair | Armor back to full. Cannot be bought at full armor | $12 | +$4 |
 | Armor upgrade | +25 maximum armor | $25 | +$15 |
-| Jackpot | Holds one jackpot. **Press X during play** to open the reward screen | $60 | +$30 |
+| Jackpot | Holds one jackpot. **Press X during play** to open the reward screen | $300 | +$30 |
+| Faster rolls | Roll cooldown -9% per purchase, down to a floor of 0.6 s (13 purchases from 2 s) | $20 | +$12 |
+| Loaded Dice | +1 Loaded Dice level, so the Lucky Number weighs `1 + level x 0.8` | $30 | +$20 |
 
-* Not built: the roll-cooldown upgrade and Loaded Dice from the earlier plan. Aman's M5 list did not include them. Each would be one new `ItemType` case plus one asset.
 
 ## Decisions made
 
@@ -93,7 +94,7 @@ The theme hook. Each run starts with a random **Lucky Number** (1 to 6), shown o
 ## Starting values (from a first-pass prototype, untested, tune in play)
 
 Put these in the Inspector or in SOs, not in code:
-player HP 100 and armor 50; d6; base damage 10; shop damage upgrade +2; roll cooldown 2 s (−9% per cooldown upgrade, minimum to be tuned); shot cooldown 0.25 s;
+player HP 100 and armor 50; d6; base damage 10; shop damage upgrade +2; roll cooldown 2 s (−9% per cooldown upgrade, minimum 0.6 s); shot cooldown 0.25 s;
 critical: every shot deals 400 for 8 s; debuff 6 s at 35% enemy speed; three enemy types (grunt, runner, brute) with health and speed growing as the run progresses.
 
 ## Suggested architecture (Kitchen Chaos pattern)

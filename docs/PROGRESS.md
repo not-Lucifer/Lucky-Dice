@@ -20,7 +20,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 * **Controls:** WASD / arrows move, mouse aims, **E rolls the die**, **hold Left Mouse / Space to shoot**, B opens the shop (M5), Esc / P pauses (M4).
 * **Roll and attack are separate:** the roll has a 2 s cooldown shown as a countdown and bar. Shots use the number on the die (0.25 s shot cooldown). No shots before the first roll.
 * **Lucky Number bonus** while it is the number on the die: damage ×2 if the doubled damage is 60 or less, otherwise rate of fire ×1.5 with normal damage (fields on `Player`). Exactly 60 counts as "double". It **changes to a different number every 60 s** (HUD shows the countdown).
-* **Shop access:** a key (B) pauses the game and opens the shop. Items: weapon upgrade, health upgrade, heal, armor repair, armor upgrade, jackpot (used with X). The cooldown upgrade and Loaded Dice were not in Aman's M5 list and are not built.
+* **Shop access:** a key (B) pauses the game and opens the shop. Items: weapon upgrade, health upgrade, heal, armor repair, armor upgrade, jackpot (used with X). Faster rolls and Loaded Dice were added afterwards at Aman's request. Jackpot starts at $300.
 * **Art direction:** placeholder shapes (Circle, Square) until M6.
 * **Scene wiring:** Claude creates and wires scene objects and prefabs through the live Editor (`unity` CLI), then lists what was wired. No hand-edited YAML.
 * Fixed camera (orthographic size 6) over a walled 20 × 11 arena. No Cinemachine.
@@ -57,6 +57,8 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 * **M5** (`M5: shop, money and buyable jackpot`): `ShopItemSO` + 6 assets, `ShopManager` (money from `Enemy.OnAnyEnemyKilled`, price per purchase, `BuyShopItem`), `Shop` state in `LuckyDiceGameManager` (`ToggleShop`, `IsShopOpen`), `ShopUI` + `ShopItemSingleUI` (template copied per item), `MoneyUI`. `Player` gets `AddBaseDamageUpgrade`, `IncreaseHealthMax`, `IncreaseArmorMax`, `HealHealth`, `RepairArmor`. `Jackpot` input action on X, `JackpotManager` holds jackpot tokens and calls `DiceManager.TriggerBoughtJackpot()`.
   * Checked in Play mode: kills pay money; buying is refused with the shop closed; B opens the shop and freezes time; all six items apply their effect and raise their price; heal / repair are blocked when full; X is ignored in the shop and with no tokens, and opens the jackpot screen otherwise without touching the jackpot charge; Console clean.
+
+* **M5 follow-up** (`M5: faster rolls, loaded dice, jackpot price 300`): two more `ItemType` values and assets, `DiceManager.UpgradeRollCooldown()` / `IsRollCooldownFastest()` / `AddLoadedDiceLevel()`, shop grid now 4 columns. Checked: cooldown 2.0 → 1.82 → 1.656 … floor 0.6 after 13 purchases and then not buyable; Lucky Number rate 16.7 / 26.5 / 34.2 / 40.5% at Loaded Dice level 0–3 matches the equation; jackpot costs $300 then $330.
 
 ## Next step
 

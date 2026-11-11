@@ -18,11 +18,13 @@ public class DiceManager : MonoBehaviour
     private const int JACKPOT_STREAK = 3;
 
     [SerializeField] private float rollCooldownTimerMAX = 2f;
+    [SerializeField] private float rollCooldownTimerFastestMAX = 0.6f;
+    [SerializeField] private float rollCooldownUpgradeMultiplier = 0.91f; //each upgrade keeps 91% of the cooldown, so it is 9% shorter
     [SerializeField] private float luckyNumberTimerMAX = 60f;
     [SerializeField] private float luckyNumberWeightPerLevel = 0.8f;
     [SerializeField] private float repeatWeightPerJackpotCharge = 0.15f;
     [SerializeField] private int jackpotChargeMAX = 40;
-    [SerializeField] private int loadedDiceLevel; //the Loaded Dice shop upgrade raises this in M5, change it here to test
+    [SerializeField] private int loadedDiceLevel; //raised by the Loaded Dice shop item, change it here to test
 
     private int luckyNumber;
     private int diceNumber; //the number currently on the die, 0 until the first roll
@@ -173,6 +175,22 @@ public class DiceManager : MonoBehaviour
         luckyNumber = newLuckyNumber;
 
         OnLuckyNumberChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void UpgradeRollCooldown()
+    {
+        //Max keeps the cooldown from going below the fastest value, however many upgrades are bought
+        rollCooldownTimerMAX = Mathf.Max(rollCooldownTimerMAX * rollCooldownUpgradeMultiplier, rollCooldownTimerFastestMAX);
+    }
+
+    public bool IsRollCooldownFastest()
+    {
+        return rollCooldownTimerMAX <= rollCooldownTimerFastestMAX;
+    }
+
+    public void AddLoadedDiceLevel()
+    {
+        loadedDiceLevel++; //every level adds weight to the Lucky Number, see GetDiceNumberWeight
     }
 
     public void TriggerBoughtJackpot()
