@@ -43,7 +43,8 @@ This game is built with **Claude Code using Claude Fable 5.2**, on **Unity 6.6**
 | "Las Vegas Casino Music" (background music) | MFCC | pixabay.com | Pixabay Content License |
 | "Bringer Of Death" (Brute enemy) | Clembod | clembod.itch.io | Free for personal and commercial use, no redistribution |
 | "2D Animated Skeletons" (Runner enemy) | BluBlu Games | Unity Asset Store | Unity Asset Store EULA |
-| Low_Swordman swordsman character (Grunt enemy) | see the Asset Store page | Unity Asset Store | Unity Asset Store EULA |
+| Swordsman character (Grunt enemy) | Black Hammer | Unity Asset Store | Unity Asset Store EULA |
+| Shooting Sound pack (shoot sounds) | B.G.M | Unity Asset Store | Unity Asset Store EULA |
 | Liberation Sans font | Red Hat | Unity TextMeshPro Essential Resources | SIL Open Font License |
 
 ## Project layout

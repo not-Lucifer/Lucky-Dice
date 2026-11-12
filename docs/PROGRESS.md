@@ -123,7 +123,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 ## Next step
 
-* Aman fills the two credit TODOs, then OKs the two ProjectSettings changes for the WebGL build (web canvas 1280 x 720, `companyName`).
+* Credits are complete (swordsman by Black Hammer, shoot sounds by B.G.M). Aman OKs the two ProjectSettings changes for the WebGL build (web canvas 1280 x 720, `companyName`).
 * Build, zip, upload to itch.io, paste `docs/ITCH_PAGE.md` into the page, submit before Nov 14 12:00 UTC.
 
 ## Open questions for Aman

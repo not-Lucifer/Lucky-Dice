@@ -42,11 +42,11 @@ Built on Unity 6.6.
 |---|---|---|---|
 | "Bringer Of Death" (Brute enemy) | Clembod | clembod.itch.io | Free for personal and commercial use |
 | "2D Animated Skeletons" (Runner enemy) | BluBlu Games | Unity Asset Store | Unity Asset Store EULA |
-| Swordsman character (Grunt enemy) | TODO: author name | Unity Asset Store | Unity Asset Store EULA |
+| Swordsman character (Grunt enemy) | Black Hammer | Unity Asset Store | Unity Asset Store EULA |
 | Casino Audio, Interface Sounds, Impact Sounds | Kenney Vleugels | kenney.nl | CC0 |
 | "Game Bonus 02" (jackpot sound) | Universfield | pixabay.com | Pixabay Content License |
 | "Las Vegas Casino Music" (background music) | MFCC | pixabay.com | Pixabay Content License |
-| Shoot sounds | TODO: source | TODO | TODO |
+| Shooting Sound pack (shoot sounds) | B.G.M | Unity Asset Store | Unity Asset Store EULA |
 | Liberation Sans font | Red Hat | Unity TextMeshPro Essential Resources | SIL Open Font License |
 
 Design and direction: Aman Singh.
