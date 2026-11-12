@@ -9,8 +9,8 @@ Hakari's Domain (the pachinko machine in JJK) and the dice magic from Black Clov
 ## Art bible (written in the M6 polish pass)
 
 1. **Style:** flat-shape neon casino floor at night. Chunky flat shapes with a dark edge, no gradients, no textures.
-2. **Palette:** carpet `#1B1026` with diamonds `#2A1638` / `#22122E` · frame wine `#7A1F4F` · felt green `#0F5A43` (props) · ivory `#F5EFD6` (cards, dice, text) · red `#E5484D` (danger, enemies) · cyan `#4DD9FF` (the player, info) · ink `#0E0A14` (edges, background) · **accent gold `#FFD633`** (Lucky Number, jackpot, money).
-3. **Mood:** gold lamps chase around the frame over a dark carpet. Floor props are dimmed to 62% so they never compete with enemies.
+2. **Palette:** carpet felt green `#14694E` with diamonds `#1A7A5C` / `#0F5A43` (changed from dark purple so the purple Brute stays visible) · frame wine `#7A1F4F` · felt green `#0F5A43` (props) · ivory `#F5EFD6` (cards, dice, text) · red `#E5484D` (danger, enemies) · cyan `#4DD9FF` (the player, info) · ink `#0E0A14` (edges, background) · **accent gold `#FFD633`** (Lucky Number, jackpot, money).
+3. **Mood:** gold lamps chase around the frame over a green felt carpet. Floor props are dimmed to 62% so they never compete with enemies.
 
 ## Core mechanic: the dice attack
 

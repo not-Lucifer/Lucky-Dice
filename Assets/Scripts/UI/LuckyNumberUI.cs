@@ -6,7 +6,7 @@ public class LuckyNumberUI : MonoBehaviour
 {
     private const string TIMER_TEXT_PREFIX = "CHANGES IN ";
 
-    [SerializeField] private TextMeshProUGUI luckyNumberText;
+    [SerializeField] private DiceFaceUI luckyDiceFace;
     [SerializeField] private TextMeshProUGUI timerText;
 
     private void Start()
@@ -29,6 +29,7 @@ public class LuckyNumberUI : MonoBehaviour
 
     private void UpdateVisual()
     {
-        luckyNumberText.text = DiceManager.Instance.GetLuckyNumber().ToString();
+        //the lucky die tumbles at the start of the run and every time the Lucky Number changes
+        luckyDiceFace.RollToDiceNumber(DiceManager.Instance.GetLuckyNumber());
     }
 }

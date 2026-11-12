@@ -3,70 +3,54 @@ using UnityEngine;
 
 public class DiceReelsUI : MonoBehaviour
 {
-    private const string EMPTY_REEL_TEXT = "-";
     private const string DAMAGE_TEXT_SUFFIX = " DMG";
     private const string RAPID_FIRE_TEXT = "\n<size=45%>RAPID FIRE</size>"; //\n is a new line, <size> is a TextMeshPro rich text tag that makes this line smaller
 
-    [SerializeField] private TextMeshProUGUI[] reelTextArray;
+    [SerializeField] private DiceFaceUI[] reelDiceFaceArray;
     [SerializeField] private TextMeshProUGUI damageText;
     [SerializeField] private Color normalColor = Color.white;
     [SerializeField] private Color luckyNumberColor = Color.yellow;
+    [SerializeField] private Color emptyDiceColor = Color.gray;
     [SerializeField] private float normalDamageFontSize = 44f;
     [SerializeField] private float luckyNumberDamageFontSize = 68f;
-    [SerializeField] private float reelPunchScale = 1.6f;
-    [SerializeField] private float reelPunchTimerMAX = 0.25f;
-
-    private float reelPunchTimer;
 
     private void Start()
     {
         DiceManager.Instance.OnDiceRolled += DiceManager_OnDiceRolled;
         Player.Instance.OnAttackFired += Player_OnAttackFired;
 
-        foreach (TextMeshProUGUI reelText in reelTextArray)
+        //before the first roll every reel shows a die with no pips
+        foreach (DiceFaceUI reelDiceFace in reelDiceFaceArray)
         {
-            reelText.text = EMPTY_REEL_TEXT;
-            reelText.color = normalColor;
+            reelDiceFace.SetDiceNumber(0);
+            reelDiceFace.SetColor(emptyDiceColor);
         }
         damageText.text = "";
-    }
-
-    private void Update()
-    {
-        //the newest number pops in big and shrinks back to normal size, like a slot reel stopping
-        if (reelPunchTimer > 0f)
-        {
-            reelPunchTimer -= Time.unscaledDeltaTime; //unscaled, because the third roll of a jackpot freezes the game
-
-            float punchNormalized = Mathf.Clamp01(reelPunchTimer / reelPunchTimerMAX);
-            float scale = Mathf.Lerp(1f, reelPunchScale, punchNormalized);
-            reelTextArray[reelTextArray.Length - 1].transform.localScale = new Vector3(scale, scale, 1f);
-        }
     }
 
     private void DiceManager_OnDiceRolled(object sender, DiceManager.OnDiceRolledEventArgs e)
     {
         //move the older rolls one reel to the left, the newest roll goes on the last reel
-        for (int i = 0; i < reelTextArray.Length - 1; i++)
+        for (int i = 0; i < reelDiceFaceArray.Length - 1; i++)
         {
-            reelTextArray[i].text = reelTextArray[i + 1].text;
-            reelTextArray[i].color = reelTextArray[i + 1].color;
+            reelDiceFaceArray[i].SetDiceNumber(reelDiceFaceArray[i + 1].GetDiceNumber());
+            reelDiceFaceArray[i].SetColor(reelDiceFaceArray[i + 1].GetColor());
         }
 
-        TextMeshProUGUI newestReelText = reelTextArray[reelTextArray.Length - 1];
-        newestReelText.text = e.diceNumber.ToString();
-        reelPunchTimer = reelPunchTimerMAX;
+        //only the newest die tumbles, the older ones just slide over
+        DiceFaceUI newestReelDiceFace = reelDiceFaceArray[reelDiceFaceArray.Length - 1];
+        newestReelDiceFace.RollToDiceNumber(e.diceNumber);
 
         //rolling the Lucky Number is the theme of the jam, so it gets its own colour and a bigger damage number
         if (e.isLuckyNumber)
         {
-            newestReelText.color = luckyNumberColor;
+            newestReelDiceFace.SetColor(luckyNumberColor);
             damageText.color = luckyNumberColor;
             damageText.fontSize = luckyNumberDamageFontSize;
         }
         else
         {
-            newestReelText.color = normalColor;
+            newestReelDiceFace.SetColor(normalColor);
             damageText.color = normalColor;
             damageText.fontSize = normalDamageFontSize;
         }
