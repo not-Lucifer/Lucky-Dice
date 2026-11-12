@@ -109,6 +109,12 @@ Claude: read this first each session and update it at the end. Keep it short.
   * `docs/ITCH_PAGE.md` holds the itch.io page text: pitch, controls, the **Generative AI disclosure the jam rules require** (missing it disqualifies the entry from prizes) and the credits. Two TODOs in the credits: the swordsman pack's author and the source of the shoot sounds.
   * Jam judging: Theme counts double (10 of 25 points), then Design Implementation, Art & Audio Coherence, Concept & Cohesion (5 each).
 
+* **M6 intro cutscene** (`M6: intro cutscene`), requested by Aman:
+  * `IntroCutsceneManager` (singleton in `MainMenuScene`): steps on a timer, each step switches on one more object of `IntroCutsceneStage`, raises `OnStepChanged`, loads `GameScene` at the end or on skip. `IntroCutsceneUI` shows the caption for the step and the SKIP button. `MainMenuUI`'s Play button now starts the cutscene.
+  * Helpers: `CutsceneWalkVisual` (moves an actor and sets the `IsWalking` animator bool), `CutsceneShakeVisual` (camera shake).
+  * The stage reuses the Arena floor, the slot machine prop, the player art and the enemy art with game logic and physics removed. Captions are Inspector text on `Canvas/IntroCutsceneUI`.
+  * Checked in Play mode: Play starts it, steps 0 to 3 seen in captures, `GameScene` loads after 30 s, Console clean. The golden die step and the SKIP button were not seen or clicked.
+
 ## Next step
 
 * Aman fills the two credit TODOs, then OKs the two ProjectSettings changes for the WebGL build (web canvas 1280 x 720, `companyName`).

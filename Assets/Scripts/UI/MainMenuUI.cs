@@ -13,7 +13,10 @@ public class MainMenuUI : MonoBehaviour
     {
         playButton.onClick.AddListener(() =>
         {
-            Loader.Load(Loader.Scene.GameScene);
+            //the intro cutscene plays on this same scene, and loads the GameScene itself when it ends
+            IntroCutsceneManager.Instance.StartCutscene();
+
+            Hide();
         });
 
         Time.timeScale = 1f; //coming here from the pause menu leaves the game frozen otherwise
@@ -22,5 +25,10 @@ public class MainMenuUI : MonoBehaviour
     private void Start()
     {
         highScoreText.text = HIGH_SCORE_TEXT_PREFIX + ScoreManager.GetSavedHighScore();
+    }
+
+    private void Hide()
+    {
+        gameObject.SetActive(false);
     }
 }
