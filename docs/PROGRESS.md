@@ -121,10 +121,15 @@ Claude: read this first each session and update it at the end. Keep it short.
   * Stage: back wall with lamps, five more machines, roulette tables and props, 2D point lights for the glow, 12 monsters.
   * Checked in Play mode with captures of steps 1, 2, 4 and 5, the SKIP button, and the load into `GameScene`. Console clean at runtime.
 
+* **WebGL build** (`M6: WebGL build settings`), settings approved by Aman:
+  * Web canvas 1280 x 720 and company name `Aman Singh`. Both live in the active build profile `Assets/Settings/Build Profiles/Web.asset`, which overrides `ProjectSettings` for the Web target (`ProjectSettings.asset` itself still has the old values).
+  * Build succeeded in 12.5 min: `Build/WebGL` (14 MB, Brotli) and `Build/LuckyDice-WebGL.zip`, both ignored by git. The two URP assets in `Assets/Settings` were rewritten by Unity during the build.
+  * The build report has one error message, "More than one global light on layer Default", logged while Unity processed the scenes. At runtime only one scene is loaded at a time, and Play mode shows no such error.
+  * Not tested in a browser.
+
 ## Next step
 
-* Credits are complete (swordsman by Black Hammer, shoot sounds by B.G.M). Aman OKs the two ProjectSettings changes for the WebGL build (web canvas 1280 x 720, `companyName`).
-* Build, zip, upload to itch.io, paste `docs/ITCH_PAGE.md` into the page, submit before Nov 14 12:00 UTC.
+* Aman uploads `Build/LuckyDice-WebGL.zip` to itch.io (HTML project, 1280 x 720 viewport), pastes `docs/ITCH_PAGE.md` into the page, plays it once in the browser and submits before Nov 14 12:00 UTC.
 
 ## Open questions for Aman
 
