@@ -30,7 +30,7 @@ Roll the die, and the number you roll multiplies your damage. Chase the Lucky Nu
 This game is built with **Claude Code using Claude Fable 5.2**, on **Unity 6.6**. It is an **AI-assisted** project: the design, the direction and the playtesting are by Aman Singh, and the code and scene setup were written with the AI assistant, following the code style of his earlier Kitchen Chaos project.
 
 - Engine: Unity 6.6 (`6000.6.3f1`), 2D URP, New Input System, uGUI + TextMeshPro.
-- Art: the character, enemies and casino props are built in the Editor from Unity's built-in Circle and Square sprites. No third-party art.
+- Art: the player character and casino props are built in the Editor from Unity's built-in Circle and Square sprites. The enemies use third-party animated sprite packs, see the credits below.
 - Font: Liberation Sans, from Unity's TextMeshPro Essential Resources.
 - Sound and music: see the credits below.
 
@@ -41,6 +41,9 @@ This game is built with **Claude Code using Claude Fable 5.2**, on **Unity 6.6**
 | Casino Audio, Interface Sounds, Impact Sounds | Kenney Vleugels | kenney.nl | CC0 |
 | "Game Bonus 02" (jackpot sound) | Universfield | pixabay.com | Pixabay Content License |
 | "Las Vegas Casino Music" (background music) | MFCC | pixabay.com | Pixabay Content License |
+| "Bringer Of Death" (Brute enemy) | Clembod | clembod.itch.io | Free for personal and commercial use, no redistribution |
+| "2D Animated Skeletons" (Runner enemy) | BluBlu Games | Unity Asset Store | Unity Asset Store EULA |
+| Low_Swordman swordsman character (Grunt enemy) | see the Asset Store page | Unity Asset Store | Unity Asset Store EULA |
 | Liberation Sans font | Red Hat | Unity TextMeshPro Essential Resources | SIL Open Font License |
 
 ## Project layout

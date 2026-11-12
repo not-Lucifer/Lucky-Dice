@@ -80,10 +80,20 @@ Claude: read this first each session and update it at the end. Keep it short.
   * Checked in Play mode after the restructure: all singletons present, roll / kill / score / money / shop / pause work, 16 props spawned, Console clean.
   * Not done: Asset Store enemies (Aman has to pick and import a pack, Claude cannot download from the store). The skill's 2D look floor does not exist yet, so lighting depth was not graded.
 
+* **M6 animated enemies** (`M6: animated enemies from asset packs`). Aman imported three packs and chose the mapping:
+  * Grunt = swordsman (`Assets/Low_Swordman`), Runner = skeleton (`Assets/BluBlu Games/2D Animated Skeletons`), Brute = Bringer Of Death (`Assets/Bringer Of Death`, by Clembod).
+  * Each enemy prefab: logic, Rigidbody2D and collider on the root (root scale is now 1, the collider radius carries the size), art under `EnemyVisual`, which also holds `EnemyAnimator` and a Sorting Group.
+  * New `EnemyAnimator` drives an Animator with an `IsWalking` bool and an `Attack` trigger. `Enemy` got `OnAttacked` and `IsWalking()`. One controller per enemy in `Assets/Animation/Enemies/` (Idle, Walk, Attack) built from the packs' clips.
+  * `EnemyVisual` now tints an array of sprites, flashes red on a hit (white does nothing on real art) and mirrors the art to face the player.
+  * The skeleton's bones were recoloured from the pack's dark grey to ivory so it reads on the dark carpet.
+  * Checked in Play mode: all three walk, face the player, play the attack clip when they hit, Console clean.
+  * **Not committed:** the three pack folders and `Assets/ShootingSound` (plus Aman's own shoot-sound wiring in `AudioClipRefSO`). Asset Store packs and Bringer Of Death may not be redistributed, so they should not go into a public repo. Aman decides.
+  * Not done: death and hurt clips are unused (enemies are destroyed the moment they die).
+
 ## Next step
 
-* Aman picks an Asset Store character pack if he wants animated enemies. Swap point: the `EnemyVisual` child of each prefab in `Assets/Prefab/Enemies/`.
-* WebGL build (needs OK for web canvas 1280 x 720 and `companyName`), then the itch.io page.
+* Aman decides how to handle the pack folders in git (private repo, or keep them out).
+* WebGL build (needs OK for web canvas 1280 x 720 and `companyName`), then the itch.io page with the credits.
 
 ## Open questions for Aman
 

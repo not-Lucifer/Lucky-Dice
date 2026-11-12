@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour
     }
 
     public event EventHandler OnDamaged;
+    public event EventHandler OnAttacked;
 
     [SerializeField] private EnemySO enemySO;
     [SerializeField] private Rigidbody2D enemyRigidbody2D;
@@ -24,6 +25,7 @@ public class Enemy : MonoBehaviour
     private float moveSpeed;
     private int damage;
     private float attackTimer;
+    private bool isWalking;
 
     private void Awake()
     {
@@ -48,6 +50,7 @@ public class Enemy : MonoBehaviour
         if (!LuckyDiceGameManager.Instance.IsGamePlaying())
         {
             enemyRigidbody2D.linearVelocity = Vector2.zero;
+            isWalking = false;
             return;
         }
 
@@ -61,6 +64,7 @@ public class Enemy : MonoBehaviour
         }
 
         enemyRigidbody2D.linearVelocity = moveDirection * currentMoveSpeed;
+        isWalking = true;
     }
 
     private void OnCollisionStay2D(Collision2D collision)
@@ -73,7 +77,14 @@ public class Enemy : MonoBehaviour
         {
             player.TakeDamage(damage);
             attackTimer = enemySO.attackTimerMAX; //so touching the player hurts once per attack, not every physics step
+
+            OnAttacked?.Invoke(this, EventArgs.Empty);
         }
+    }
+
+    public bool IsWalking()
+    {
+        return isWalking;
     }
 
     public void TakeDamage(int damage)
