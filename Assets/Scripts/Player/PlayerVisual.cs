@@ -10,6 +10,8 @@ public class PlayerVisual : MonoBehaviour
     [SerializeField] private float walkSwingSpeed = 14f;
     [SerializeField] private float walkSwingAngle = 28f;
     [SerializeField] private float walkBobHeight = 0.06f;
+    [SerializeField] private float idleBreatheSpeed = 3f;
+    [SerializeField] private float idleBreatheHeight = 0.025f;
 
     private float walkTimer;
 
@@ -45,7 +47,9 @@ public class PlayerVisual : MonoBehaviour
             walkTimer = 0f;
             leftLegTransform.localRotation = Quaternion.identity;
             rightLegTransform.localRotation = Quaternion.identity;
-            bodyTransform.localPosition = Vector3.zero;
+
+            //standing still, the body rises and falls a tiny bit so the character looks alive and not like a statue
+            bodyTransform.localPosition = new Vector3(0f, Mathf.Sin(Time.time * idleBreatheSpeed) * idleBreatheHeight, 0f);
         }
     }
 }

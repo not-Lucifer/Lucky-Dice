@@ -72,11 +72,18 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 * **M6 sound rework** (`M6: quieter sound effects, no shot sound`): Aman found every effect annoying and only liked the music. Shot sound removed (empty array), kill sound swapped from glass to `impactSoft_medium` at 0.4, the long freesound dice recording dropped from the roll sounds, all effects at volume 0.5. Aman set the music to 0.15 himself. Not heard by Claude, so this is a guess at the cause.
 
+* **M6 polish pass** (`M6: casino floor, props, prefab structure`), using the `craft-game-floors` skill (references read: art-direction, visual-scorecard):
+  * Art bible added to the GDD. Floor is now a diamond carpet with gold trim, the yellow dots are gone. Six casino prop prefabs in `Assets/Prefab/Decor/` (poker chips, playing cards, dice, gold coins, slot machine, roulette wheel) placed at random every run by `ArenaDecorSpawner` (16 props, no colliders).
+  * Player: cyan floor marker, lighter jacket with gold hem and collar, idle breathing in `PlayerVisual`.
+  * Camera pulled back (size 6.9, y 0.85) and the dice HUD scaled to 0.72, so the HUD sits in a strip above the arena.
+  * **Structure (Aman's request):** scene roots are now `Managers`, `Player`, `Arena`, `EnemySpawner` prefab instances plus `Canvas` with 11 UI prefabs in `Assets/Prefab/UI/`. Every script sits on its own empty object with visuals as children: `GamePlayingClockUI`, `ScoreUI`, `MoneyUI`, `JackpotChanceUI` got a parent object, `DiceProjectile` got a `DiceProjectileVisual` child.
+  * Checked in Play mode after the restructure: all singletons present, roll / kill / score / money / shop / pause work, 16 props spawned, Console clean.
+  * Not done: Asset Store enemies (Aman has to pick and import a pack, Claude cannot download from the store). The skill's 2D look floor does not exist yet, so lighting depth was not graded.
+
 ## Next step
 
-* Aman listens to the sound mix (volumes are on `SoundManager` and `MusicManager`).
-* WebGL build. Needs Aman's OK for two ProjectSettings changes: web canvas 1280 x 720 (the 16:9 arena is cut off at the default 960 x 600) and `companyName`.
-* itch.io page: AI disclosure (required by the jam), the credit list from the README, controls.
+* Aman picks an Asset Store character pack if he wants animated enemies. Swap point: the `EnemyVisual` child of each prefab in `Assets/Prefab/Enemies/`.
+* WebGL build (needs OK for web canvas 1280 x 720 and `companyName`), then the itch.io page.
 
 ## Open questions for Aman
 

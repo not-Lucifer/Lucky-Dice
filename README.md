@@ -30,7 +30,7 @@ Roll the die, and the number you roll multiplies your damage. Chase the Lucky Nu
 This game is built with **Claude Code using Claude Fable 5.2**, on **Unity 6.6**. It is an **AI-assisted** project: the design, the direction and the playtesting are by Aman Singh, and the code and scene setup were written with the AI assistant, following the code style of his earlier Kitchen Chaos project.
 
 - Engine: Unity 6.6 (`6000.6.3f1`), 2D URP, New Input System, uGUI + TextMeshPro.
-- Art: built in the Editor from Unity's built-in Circle and Square sprites. No third-party art.
+- Art: the character, enemies and casino props are built in the Editor from Unity's built-in Circle and Square sprites. No third-party art.
 - Font: Liberation Sans, from Unity's TextMeshPro Essential Resources.
 - Sound and music: see the credits below.
 
