@@ -9,7 +9,7 @@ public class IntroCutsceneManager : MonoBehaviour
 
     [SerializeField] private GameObject stageGameObject;
     [SerializeField] private GameObject[] stepGameObjectArray; //one entry per step: what appears on the stage at that step. An entry can be left empty
-    [SerializeField] private float stepTimerMAX = 6f;
+    [SerializeField] private float[] stepTimerMAXArray; //how many seconds each step stays on screen, same order as the array above
 
     private bool isCutscenePlaying;
     private int stepIndex;
@@ -68,7 +68,7 @@ public class IntroCutsceneManager : MonoBehaviour
 
     private void ShowStep()
     {
-        stepTimer = stepTimerMAX;
+        stepTimer = stepTimerMAXArray[stepIndex];
 
         //things from earlier steps stay on the stage, each step only adds to the picture
         if (stepGameObjectArray[stepIndex] != null)

@@ -115,6 +115,12 @@ Claude: read this first each session and update it at the end. Keep it short.
   * The stage reuses the Arena floor, the slot machine prop, the player art and the enemy art with game logic and physics removed. Captions are Inspector text on `Canvas/IntroCutsceneUI`.
   * Checked in Play mode: Play starts it, steps 0 to 3 seen in captures, `GameScene` loads after 30 s, Console clean. The golden die step and the SKIP button were not seen or clicked.
 
+* **M6 cutscene rework** (`M6: rework intro cutscene`), after Aman's feedback (empty casino, dull glow, static machine, die did not pop out, hero looked T-posed):
+  * Scripts moved to `Assets/Scripts/Cutscene/`. `IntroCutsceneManager` now has one duration per step (`stepTimerMAXArray`: 6, 6.5, 3.5, 7.5, 7 s).
+  * New small visuals: `CutsceneHeroVisual` (state per step: playing, startled, looking around, holding the die), `CutsceneReelVisual` (spinning number reels that stop on a timer), `CutsceneBlinkVisual` (chasing bulbs, alarm flash), `CutsceneSpinVisual` (sunburst), `CutscenePopVisual` (die arcs out of the tray), `CutsceneCameraVisual` (zoom per step). `CutsceneWalkVisual` got a start delay, animator speed and repeating attacks.
+  * Stage: back wall with lamps, five more machines, roulette tables and props, 2D point lights for the glow, 12 monsters.
+  * Checked in Play mode with captures of steps 1, 2, 4 and 5, the SKIP button, and the load into `GameScene`. Console clean at runtime.
+
 ## Next step
 
 * Aman fills the two credit TODOs, then OKs the two ProjectSettings changes for the WebGL build (web canvas 1280 x 720, `companyName`).

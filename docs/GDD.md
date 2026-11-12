@@ -10,7 +10,13 @@ Hakari's Domain (the pachinko machine in JJK) and the dice magic from Black Clov
 
 The main character loves gambling and is at the casino playing a pachinko machine when a monster outbreak hits and the monsters attack the casino. He fights them off with the dice.
 
-Pressing Play on the main menu starts a 30 s intro cutscene (5 steps of 6 s, with a SKIP button): the hero at his pachinko machine, the machine lighting up, the building shaking, monsters walking in, the golden die. It plays on the `MainMenuScene` itself and then loads the `GameScene`, so Restart never replays it.
+Pressing Play on the main menu starts a 30 s intro cutscene with a SKIP button. It plays on the `MainMenuScene` itself and then loads the `GameScene`, so Restart never replays it. Five steps:
+
+1. The hero taps away at his pachinko machine on a busy casino floor (close shot, reels spinning).
+2. Two reels lock on 7 and the machine goes hot: sunburst, halo, gold light.
+3. The building shakes and a red alarm starts flashing. The hero jumps.
+4. The camera pulls back as monsters come in from both sides and attack. The hero looks left and right.
+5. The third reel lands on 7 and the machine throws out a golden die, which arcs to the hero's raised hand.
 
 Inside the run the story is told only in short text, never by stopping the action: one line on the main menu, a narration strip in the game (run start, Lucky Number change, jackpot reward) and one line on the game-over screen. The lines are Inspector fields on `NarrationUI`.
 
