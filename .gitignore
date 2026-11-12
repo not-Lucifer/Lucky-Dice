@@ -112,3 +112,11 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Third-party asset packs (licences do not allow redistribution, kept local only)
+/Assets/BluBlu Games/
+/Assets/BluBlu Games.meta
+/Assets/Bringer Of Death/
+/Assets/Bringer Of Death.meta
+/Assets/Low_Swordman/
+/Assets/Low_Swordman.meta

@@ -104,9 +104,15 @@ Claude: read this first each session and update it at the end. Keep it short.
   * Checked in Play mode: intro, Lucky Number and jackpot lines appear, game-over line shows, Console clean. The main menu text was not looked at in Play mode.
   * `M6: shoot sounds` committed Aman's shoot-sound wiring and `Assets/ShootingSound` (source of the clips still to be credited).
 
+* **Submission prep** (`M6: ignore asset packs, itch.io page text`):
+  * The three enemy pack folders are in `.gitignore` (Aman's decision). A fresh clone shows the enemies without art.
+  * `docs/ITCH_PAGE.md` holds the itch.io page text: pitch, controls, the **Generative AI disclosure the jam rules require** (missing it disqualifies the entry from prizes) and the credits. Two TODOs in the credits: the swordsman pack's author and the source of the shoot sounds.
+  * Jam judging: Theme counts double (10 of 25 points), then Design Implementation, Art & Audio Coherence, Concept & Cohesion (5 each).
+
 ## Next step
 
-* WebGL build (needs OK for web canvas 1280 x 720 and `companyName`), then the itch.io page with the credits.
+* Aman fills the two credit TODOs, then OKs the two ProjectSettings changes for the WebGL build (web canvas 1280 x 720, `companyName`).
+* Build, zip, upload to itch.io, paste `docs/ITCH_PAGE.md` into the page, submit before Nov 14 12:00 UTC.
 
 ## Open questions for Aman
 
