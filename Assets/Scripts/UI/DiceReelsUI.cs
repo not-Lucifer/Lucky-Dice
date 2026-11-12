@@ -19,7 +19,7 @@ public class DiceReelsUI : MonoBehaviour
         DiceManager.Instance.OnDiceRolled += DiceManager_OnDiceRolled;
         Player.Instance.OnAttackFired += Player_OnAttackFired;
 
-        //before the first roll every reel shows a die with no pips
+        //before the first roll every reel shows an empty die
         foreach (DiceFaceUI reelDiceFace in reelDiceFaceArray)
         {
             reelDiceFace.SetDiceNumber(0);

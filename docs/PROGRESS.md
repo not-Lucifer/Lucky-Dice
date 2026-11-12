@@ -92,10 +92,10 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 * **M6 dice HUD and green carpet** (`M6: dice faces with roll animation, green carpet`), all requested by Aman:
   * Carpet changed from dark purple to green felt (colours in the GDD art bible), so the purple Brute is visible.
-  * New `DiceFaceUI`: a die built from UI Images with 7 pips. `RollToDiceNumber()` tumbles it (random faces, two spins, a hop) for 0.45 s on unscaled time, then shows the number.
+  * New `DiceFaceUI`: a die built from UI Images with the number as text on its face (Aman asked for numerals after trying pips). `RollToDiceNumber()` tumbles it (random faces, two spins, a hop) for 0.45 s on unscaled time, then shows the number.
   * `DiceReelsUI` uses three `DiceFaceUI` instead of text. The newest die tumbles on every roll, older rolls slide left, a Lucky Number roll is a gold die, empty reels are blank grey dice.
   * `LuckyNumberUI` shows a gold die that tumbles at the start of the run and on every Lucky Number change (every 60 s).
-  * Checked in Play mode: pips match the rolled numbers, Console clean. The 60 s lucky change itself was not waited for (same code path as the start-of-run roll).
+  * Checked in Play mode: the dice show the rolled numbers, Console clean. The 60 s lucky change itself was not waited for (same code path as the start-of-run roll).
   * Aman decided the asset pack folders stay out of git (nobody else clones the repo).
 
 ## Next step
