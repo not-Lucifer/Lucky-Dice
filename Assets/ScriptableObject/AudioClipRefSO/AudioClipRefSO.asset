@@ -27,7 +27,9 @@ MonoBehaviour:
   - {fileID: 8300000, guid: cba0195dcfc4dd549a20f21830bd855a, type: 3}
   jackpot:
   - {fileID: 8300000, guid: 8f47b7f782934b748bc56177fd6a0275, type: 3}
-  shoot: []
+  shoot:
+  - {fileID: 8300000, guid: 4310474905e266640852f43bd609a1a4, type: 3}
+  - {fileID: 8300000, guid: 06ada5590eba8d6489b36c6f3c54ff78, type: 3}
   enemyKilled:
   - {fileID: 8300000, guid: 5260fb42814856345b6f4e70e1e010f9, type: 3}
   - {fileID: 8300000, guid: 5f47ae01644744a468749bf94f71aec9, type: 3}
