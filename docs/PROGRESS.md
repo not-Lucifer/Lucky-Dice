@@ -98,6 +98,12 @@ Claude: read this first each session and update it at the end. Keep it short.
   * Checked in Play mode: the dice show the rolled numbers, Console clean. The 60 s lucky change itself was not waited for (same code path as the start-of-run roll).
   * Aman decided the asset pack folders stay out of git (nobody else clones the repo).
 
+* **M6 narrative** (`M6: story text and narration strip`). Aman's premise is in the GDD ("Story").
+  * New `NarrationUI` (prefab `Assets/Prefab/UI/NarrationUI.prefab`, on the GameScene Canvas): a strip at the bottom centre that shows one line for 4 s at the run start, on `OnLuckyNumberChanged` and on `OnRewardChosen`. Lines are string fields in the Inspector.
+  * Main menu tagline now starts with the premise. Game-over panel has a story line under the title.
+  * Checked in Play mode: intro, Lucky Number and jackpot lines appear, game-over line shows, Console clean. The main menu text was not looked at in Play mode.
+  * `M6: shoot sounds` committed Aman's shoot-sound wiring and `Assets/ShootingSound` (source of the clips still to be credited).
+
 ## Next step
 
 * WebGL build (needs OK for web canvas 1280 x 720 and `companyName`), then the itch.io page with the credits.
