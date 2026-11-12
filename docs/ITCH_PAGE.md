@@ -29,8 +29,8 @@ Lucky Dice is a top-down survival game where your weapon is a die. Roll it, and 
 This game was made with generative AI, and this section describes how.
 
 - **Code:** all C# scripts were written by an AI coding assistant (Claude Code using Claude Fable 5.2), in the code style of my earlier hand-written Unity project. I directed each feature, playtested every milestone and asked for changes.
-- **Scene and prefab setup:** the AI assistant also wired the scenes, prefabs and UI in the Unity Editor.
-- **Art made in the Editor:** the player character, the casino floor, the props and the dice were assembled by the AI assistant from Unity's built-in square and circle sprites. No AI image generator was used.
+- **Scene and prefab setup:** the AI assistant also wired the scenes, prefabs and UI in the Unity Editor, including the intro cutscene.
+- **Art made in the Editor:** the player character, the casino floor, the props, the dice and the cover image were assembled by the AI assistant from Unity's built-in square and circle sprites and in-game captures. No AI image generator was used.
 - **Text:** the in-game story lines and this page were drafted by the AI assistant from my premise and edited by me.
 - **Not AI:** the game idea, the mechanics and their rules, the story premise, the balance decisions and the playtesting are mine. The enemy art, sound effects and music are third-party assets made by people (credits below). No AI-generated images, audio or music are in the game.
 
