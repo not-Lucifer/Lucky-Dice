@@ -60,7 +60,9 @@ MonoBehaviour:
   - JACKPOT! Not even monsters can break a gambler's streak.
   - The casino pays out. Make it count!
   - This is the win you came here for.
+  controlsHintLine: WASD move  |  HOLD CLICK shoot  |  E re-roll the die  |  B shop
   narrationTimerMAX: 4
+  controlsHintTimerMAX: 8
 --- !u!1 &6812625273927163794
 GameObject:
   m_ObjectHideFlags: 0

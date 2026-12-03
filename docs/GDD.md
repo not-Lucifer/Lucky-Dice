@@ -10,7 +10,7 @@ Hakari's Domain (the pachinko machine in JJK) and the dice magic from Black Clov
 
 The main character loves gambling and is at the casino playing a pachinko machine when a monster outbreak hits and the monsters attack the casino. He fights them off with the dice.
 
-Pressing Play on the main menu starts a 30 s intro cutscene with a SKIP button. It plays on the `MainMenuScene` itself and then loads the `GameScene`, so Restart never replays it. Five steps:
+**Decided (for the CrazyGames checklist, Dec 3): Play goes straight into the game.** The 30 s intro cutscene plays from the **WATCH INTRO** button on the main menu, with a SKIP button. It plays on the `MainMenuScene` itself and then loads the `GameScene`, so Restart never replays it. Five steps:
 
 1. The hero taps away at his pachinko machine on a busy casino floor (close shot, reels spinning).
 2. Two reels lock on 7 and the machine goes hot: sunburst, halo, gold light.
@@ -28,7 +28,7 @@ Inside the run the story is told only in short text, never by stopping the actio
 
 ## Core mechanic: the dice attack
 
-* **Decided (after the M1 playtest): rolling and shooting are separate buttons.** **E rolls the die.** The number stays on the die as the damage multiplier until the next roll. **Hold Left Click / Space to shoot** using that number. Nothing fires until the first roll.
+* **Decided (after the M1 playtest): rolling and shooting are separate buttons.** **E rolls the die.** The number stays on the die as the damage multiplier until the next roll. **Hold Left Click / Space to shoot** using that number. **The first roll is free:** the die rolls itself when the start countdown ends, so the first click already shoots (decided for the CrazyGames checklist, Dec 3). A controls hint shows for 8 s at the same moment.
 * Damage formula (from the notes):
 
   `damage = (baseDamage + 2 × baseDamageUpgrades) × diceNumber`

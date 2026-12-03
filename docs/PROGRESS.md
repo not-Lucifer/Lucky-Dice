@@ -4,7 +4,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 ## Status
 
-* Current milestone: **M6 in progress.** Visuals, character, sound plumbing and README are done. Left: sound clips, WebGL build, itch.io page.
+* Current milestone: **M6 done** (jam build and itch.io page made). Now preparing a CrazyGames Basic launch (see "CrazyGames prep" below).
 * Unity version: `6000.6.3f1` (Unity 6.6). 2D URP 17.6.0, Input System 1.20.0, uGUI 2.6.0 (TMP included). Web Build Support installed.
 * Jam deadline: **plan against Nov 12** (Aman's choice). The jam page says submissions close Sat Nov 14, 12:00 UTC (17:30 IST), no late submissions.
 * Jam rules (from the jam page): generative AI allowed if disclosed on the submission page; credit list for all assets; WebGL build required for prizes; team of 1–5; theme counts double in judging.
@@ -127,9 +127,26 @@ Claude: read this first each session and update it at the end. Keep it short.
   * The build report has one error message, "More than one global light on layer Default", logged while Unity processed the scenes. At runtime only one scene is loaded at a time, and Play mode shows no such error.
   * Not tested in a browser.
 
+* **CrazyGames prep** (`M6: straight-to-game Play, free first roll, controls hint, CrazyGames web template`, Dec 3), approved by Aman:
+  * CrazyGames findings:
+    * A **Basic launch** (no SDK, no ads) is possible.
+    * **Monetization needs Full Launch.** CrazyGames picks games for it after the Basic launch, and the game then needs their SDK (gameplayStart/stop), SDK-only ads (pause and mute while one plays), their mute setting, and to land in gameplay within one click.
+    * Their checklist also asks for gameplay within 20 s, a clear first minute, desktop-only marking, and an outside tester.
+  * Play now loads `GameScene` directly. The cutscene moved to a new `WATCH INTRO` button (top right of the main menu). Menu controls text now says "E re-roll" and "B shop".
+  * `DiceManager` rolls once when the countdown ends (`OnStateChanged`, guarded by `!HasDiceNumber()`), so the first click shoots.
+  * `NarrationUI` shows `controlsHintLine` for 8 s at the same moment.
+  * New web template `Assets/WebGLTemplates/LuckyDice`: game fills the frame at 16:9 with black bars, gold loading bar, no Unity footer or fullscreen button (CrazyGames forbids custom fullscreen buttons). Selected in the Web build profile.
+  * Checked in Play mode:
+    * Play → `GameScene`, die rolled and hint shown after the countdown.
+    * Shop open/close does not roll again.
+    * WATCH INTRO → SKIP → `GameScene`.
+    * Console clean.
+    * Real mouse firing not simulated.
+
 ## Next step
 
-* Aman uploads `Build/LuckyDice-WebGL.zip` to itch.io (HTML project, 1280 x 720 viewport), pastes `docs/ITCH_PAGE.md` into the page, plays it once in the browser and submits before Nov 14 12:00 UTC.
+* Rebuild for the web, test it in the CrazyGames Developer Portal QA tool, mark it desktop only, have a friend play a full run, then submit as a Basic launch.
+* SDK, ads and mute only if CrazyGames picks it for Full Launch.
 
 ## Open questions for Aman
 
