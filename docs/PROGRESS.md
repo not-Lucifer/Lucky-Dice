@@ -142,6 +142,13 @@ Claude: read this first each session and update it at the end. Keep it short.
     * WATCH INTRO → SKIP → `GameScene`.
     * Console clean.
     * Real mouse firing not simulated.
+  * Rebuilt and tested in headless Chrome:
+    * Build: 14.6 MB in 5 files, zipped as `Build/LuckyDice-WebGL-CrazyGames.zip`. The old jam zip is kept.
+    * Loads in about 5 s from a local server. No footer or fullscreen button.
+    * Letterboxed correctly at 1280×720, 1000×700 and 1600×700.
+    * Play → game. The first roll and the hint appear, holding the mouse shoots, D moves.
+    * Harmless log lines: URP's default volume profile Bloom shader is stripped (no camera uses post-processing), a 404 for the missing favicon, and "sound not loaded yet" notes.
+    * The build still logs the two "More than one global light" messages.
 
 ## Next step
 
