@@ -144,7 +144,7 @@ Claude: read this first each session and update it at the end. Keep it short.
     * Real mouse firing not simulated.
   * Rebuilt and tested in headless Chrome:
     * Build: 14.6 MB in 5 files, zipped as `Build/LuckyDice-WebGL-CrazyGames.zip`. The old jam zip is kept.
-    * Loads in about 5 s from a local server. No footer or fullscreen button.
+    * Loads in about 5 s from a local server (`node tools/serve-webgl.js Build/WebGL 8080`, which sends the Brotli headers). Headless Chrome uses software rendering and nobody listened to the audio, so a real-browser check is still Aman's. No footer or fullscreen button.
     * Letterboxed correctly at 1280×720, 1000×700 and 1600×700.
     * Play → game. The first roll and the hint appear, holding the mouse shoots, D moves.
     * Harmless log lines: URP's default volume profile Bloom shader is stripped (no camera uses post-processing), a 404 for the missing favicon, and "sound not loaded yet" notes.
@@ -157,9 +157,8 @@ Claude: read this first each session and update it at the end. Keep it short.
 
 ## Open questions for Aman
 
-* Enemy balance is a first pass: an idle player dies in roughly 10 s. Enemy stats are in `Assets/ScriptableObject/EnemySO/`, spawn rate on `EnemySpawner`. Scaling over the run comes in M4.
-* WebGL default canvas is 960 × 600 (16:10), which cuts off the side walls of the 16:9 arena. Change to 1280 × 720 in M6? (Needs a ProjectSettings change.)
-* `companyName` is still `DefaultCompany`.
+* Enemy balance is a first pass: an idle player dies in roughly 10 s. Enemy stats are in `Assets/ScriptableObject/EnemySO/`, spawn rate on `EnemySpawner`.
+* Do not replace the itch.io jam build with the CrazyGames build while jam judging runs, unless the jam rules allow updates.
 * The endless difficulty curve is untested by a human. Speed of the ramp is `Difficulty Timer MAX` on LuckyDiceGameManager.
 * The reward descriptions on the jackpot buttons ("x3 for 8 seconds", "6 seconds") are typed text. If the values on `JackpotManager` are tuned, edit the button texts too.
 
