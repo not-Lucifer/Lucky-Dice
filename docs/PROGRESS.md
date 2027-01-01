@@ -5,7 +5,7 @@ Claude: read this first each session and update it at the end. Keep it short.
 ## Status
 
 * Current milestone: **M6 in progress.** Visuals, character, sound plumbing and README are done. Left: sound clips, WebGL build, itch.io page.
-* Unity version: `6000.6.3f1` (Unity 6.6). 2D URP 17.6.0, Input System 1.20.0, uGUI 2.6.0 (TMP included). Web Build Support installed.
+* Unity version: `6000.7.1f1` (Unity 6.7, upgraded from `6000.6.3f1` on Jan 1, 2027; the jam build was made on 6.6). 2D URP 17.7.0, Input System 6.7.0, uGUI 2.7.0 (TMP included). Web Build Support installed.
 * Jam deadline: **plan against Nov 12** (Aman's choice). The jam page says submissions close Sat Nov 14, 12:00 UTC (17:30 IST), no late submissions.
 * Jam rules (from the jam page): generative AI allowed if disclosed on the submission page; credit list for all assets; WebGL build required for prizes; team of 1–5; theme counts double in judging.
 

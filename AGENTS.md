@@ -14,10 +14,10 @@ Inspired by Hakari's Domain (Jujutsu Kaisen) and the dice magic from Black Clove
 
 ## Tech stack
 
-* **Unity 6.6.** Read the exact version from `ProjectSettings/ProjectVersion.txt` and do not upgrade it.
+* **Unity 6.7** (`6000.7.1f1`, upgraded from 6.6 by Aman on Jan 1, 2027; the jam build was made on 6.6). Read the exact version from `ProjectSettings/ProjectVersion.txt` and do not upgrade it again without asking.
   Kitchen Chaos was built on an older editor (`6000.3.9f1`) with older packages (Cinemachine 2.10, Input System 1.18).
-  Copy its **style**, not its APIs: use the current Unity 6.6 equivalents, and treat any Console obsolete-API warning as something to fix.
-  If a camera follow is needed, use the Cinemachine version Package Manager offers for 6.6, not the 2.x API.
+  Copy its **style**, not its APIs: use the current Unity 6.7 equivalents, and treat any Console obsolete-API warning as something to fix.
+  If a camera follow is needed, use the Cinemachine version Package Manager offers for 6.7, not the 2.x API.
 * 2D URP template. C#.
 * **New Input System** (`com.unity.inputsystem`). Do not use `UnityEngine.Input`.
 * uGUI + TextMeshPro for UI. Never `OnGUI`.
