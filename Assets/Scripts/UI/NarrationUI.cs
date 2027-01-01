@@ -8,31 +8,17 @@ public class NarrationUI : MonoBehaviour
     [SerializeField] private string introLine;
     [SerializeField] private string[] luckyNumberChangedLineArray;
     [SerializeField] private string[] jackpotLineArray;
-    [SerializeField] private string controlsHintLine;
     [SerializeField] private float narrationTimerMAX = 4f;
-    [SerializeField] private float controlsHintTimerMAX = 8f; //longer than a story line, there are several controls to read
 
     private float narrationTimer;
-    private bool hasShownControlsHint;
 
     private void Start()
     {
         DiceManager.Instance.OnLuckyNumberChanged += DiceManager_OnLuckyNumberChanged;
         JackpotManager.Instance.OnRewardChosen += JackpotManager_OnRewardChosen;
-        LuckyDiceGameManager.Instance.OnStateChanged += LuckyDiceGameManager_OnStateChanged;
 
         //the story so far, shown while the start countdown runs
         ShowLine(introLine);
-    }
-
-    private void LuckyDiceGameManager_OnStateChanged(object sender, EventArgs e)
-    {
-        //once, when the countdown ends, so a new player knows the controls without reading the main menu
-        if (LuckyDiceGameManager.Instance.IsGamePlaying() && !hasShownControlsHint)
-        {
-            hasShownControlsHint = true;
-            ShowLine(controlsHintLine, controlsHintTimerMAX);
-        }
     }
 
     private void Update()
@@ -63,13 +49,8 @@ public class NarrationUI : MonoBehaviour
 
     private void ShowLine(string line)
     {
-        ShowLine(line, narrationTimerMAX);
-    }
-
-    private void ShowLine(string line, float showTimerMAX)
-    {
         narrationText.text = line;
-        narrationTimer = showTimerMAX;
+        narrationTimer = narrationTimerMAX;
 
         Show();
     }

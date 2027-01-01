@@ -13,7 +13,7 @@ Lucky Dice is a top-down survival game where your weapon is a die. Roll it, and 
 | WASD / Arrows | Move |
 | Mouse | Aim |
 | Hold Left Click / Space | Shoot |
-| E | Re-roll the die (the first roll of a run is automatic) |
+| E | Roll the die |
 | B | Shop |
 | X | Use a bought jackpot |
 | Esc / P | Pause |

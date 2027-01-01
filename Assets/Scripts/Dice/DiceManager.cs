@@ -51,17 +51,6 @@ public class DiceManager : MonoBehaviour
     {
         GameInput.Instance.OnRollAction += GameInput_OnRollAction;
         Enemy.OnAnyEnemyKilled += Enemy_OnAnyEnemyKilled;
-        LuckyDiceGameManager.Instance.OnStateChanged += LuckyDiceGameManager_OnStateChanged;
-    }
-
-    private void LuckyDiceGameManager_OnStateChanged(object sender, EventArgs e)
-    {
-        //the first roll is free when the countdown ends, so the very first click already shoots.
-        //OnStateChanged also fires when the shop or jackpot screen closes, HasDiceNumber() keeps this to the run start
-        if (LuckyDiceGameManager.Instance.IsGamePlaying() && !HasDiceNumber())
-        {
-            RollDice();
-        }
     }
 
     private void Update()

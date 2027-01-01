@@ -11,7 +11,7 @@ Roll the die, and the number you roll multiplies your damage. Chase the Lucky Nu
 | WASD / Arrow keys | Move |
 | Mouse | Aim |
 | Hold Left Click / Space | Shoot |
-| E | Re-roll the die (2 second cooldown). The first roll of a run is automatic |
+| E | Roll the die (2 second cooldown) |
 | B | Open or close the shop |
 | X | Use a jackpot bought in the shop |
 | Esc / P | Pause |
